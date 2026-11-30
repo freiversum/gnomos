@@ -26,3 +26,7 @@ Open items. Shipped changes are in [CHANGELOG.md](CHANGELOG.md).
       accelerators no longer reached it and `get_application()` was null,
       which skipped the `release()` on quit. The window now re-adds itself
       on `signal_show()`.
+
+## GitHub presentation
+
+- [ ] Social preview image with the next update: a screenshot or a designed card of the app, 1280×640 PNG (2:1), under 1 MB, keep text and key content in the centre with ~40 px margin. Keep the source in the repo (`docs/social-preview.png`). Upload by hand under *Settings* | *General* | *Social preview* (there is no API for it). GitHub shows it on topic pages (github.com/topics/…), in Explore, and as the link card on Mastodon, Bluesky and in chats.

@@ -30,6 +30,12 @@ work, patch versions (0.x.y) are smaller additions and fixes on top of it.
 - README restructured: feature grid, screenshots beside the text, facts at a glance.
 
 ### Fixed
+- Quitting did nothing after the window had been closed into the
+  background once and brought back: Ctrl+Q was ignored, and *Quit Gnomos*
+  from the menu removed the window but left the process running. gtkmm
+  detaches a window from the application when it is hidden; Gnomos now
+  re-attaches it every time it is shown again, so the shortcuts work and
+  quitting ends the process.
 - The Quick Settings extension `gnomos-volume` titled its room list
   “Andere Räume” in every language. It now says “Other Rooms” and only
   uses the German title in a German session. Takes effect after logging in

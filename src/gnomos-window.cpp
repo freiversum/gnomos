@@ -92,6 +92,16 @@ GnomosWindow::GnomosWindow(Gtk::Application& app)
   set_default_size(1000, 760);
   LoadWindowState();
   signal_close_request().connect(sigc::mem_fun(*this, &GnomosWindow::OnCloseRequest), false);
+  // gtkmm's Gtk::Application removes a window from the application as soon
+  // as it is hidden, so backgrounding (see OnCloseRequest()) detaches this
+  // window from it: application accelerators (Ctrl+Q, Ctrl+W, ...) stop
+  // reaching it, and get_application() returns null, so a later real close
+  // never released GnomosApplication's hold() and the process kept running
+  // with no window. Re-attach on every show, whoever re-presents it.
+  signal_show().connect([this, &app] {
+    if (!get_application())
+      app.add_window(*this);
+  });
 
   // --- Header bar (libadwaita, built via the C API — see header comment) ---
   header_bar_ = adw_header_bar_new();

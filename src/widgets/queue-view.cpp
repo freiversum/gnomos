@@ -24,6 +24,13 @@ QueueView::QueueView() : Gtk::Box(Gtk::Orientation::VERTICAL, 0)
   set_vexpand(true);
   set_hexpand(true);
 
+  // Shown while the queue holds tracks served from this computer — they
+  // stop working the moment Gnomos quits or the computer sleeps, which is
+  // nothing a speaker can tell the user on its own.
+  local_banner_ = adw_banner_new(
+      _("Some tracks in this queue come from this computer. They play only while Gnomos is running and the computer is awake."));
+  append(*Glib::wrap(local_banner_));
+
   auto* toolbar = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::HORIZONTAL, 6);
   toolbar->set_margin_top(6);
   toolbar->set_margin_start(12);
@@ -102,6 +109,8 @@ void QueueView::SetItems(const std::vector<QueueItem>& items)
   count_label_.set_text(items.empty()      ? _("Empty")
                                               : Format(ngettext("%zu track", "%zu tracks", items.size()),
                                                        items.size()));
+  bool any_local = std::any_of(items.begin(), items.end(), [](const QueueItem& i) { return i.from_this_computer; });
+  adw_banner_set_revealed(ADW_BANNER(local_banner_), any_local);
   for (const QueueItem& item : items)
   {
     auto* row_box = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::HORIZONTAL, 8);
@@ -156,6 +165,16 @@ void QueueView::SetItems(const std::vector<QueueItem>& items)
       labels->append(*artist);
     }
     row_box->append(*labels);
+
+    if (item.from_this_computer)
+    {
+      auto* local_icon = Gtk::make_managed<Gtk::Image>();
+      local_icon->set_from_icon_name("computer-symbolic");
+      local_icon->add_css_class("dimmed");
+      local_icon->set_valign(Gtk::Align::CENTER);
+      local_icon->set_tooltip_text(_("From this computer"));
+      row_box->append(*local_icon);
+    }
 
     auto* remove_button = Gtk::make_managed<Gtk::Button>();
     remove_button->set_icon_name("user-trash-symbolic");

@@ -158,6 +158,7 @@ GnomosWindow::GnomosWindow(Gtk::Application& app)
   add_action("next", [this] { backend_->Next(); });
   add_action("previous", [this] { backend_->Previous(); });
   add_action("play-stream", sigc::mem_fun(*this, &GnomosWindow::ShowPlayStreamDialog));
+  add_action("open-local-files", sigc::mem_fun(*this, &GnomosWindow::ShowOpenLocalFilesDialog));
   add_action("mute-everywhere", [this] {
     backend_->MuteAllRoomsAsync(true);
     ShowToast(_("All rooms muted"));
@@ -194,6 +195,7 @@ GnomosWindow::GnomosWindow(Gtk::Application& app)
   add_action("seek-forward", [this] { SeekRelative(+10); });
   add_action("seek-backward", [this] { SeekRelative(-10); });
   primary_menu_ = Gio::Menu::create();
+  primary_menu_->append(_("Play Local Files…"), "win.open-local-files");
   primary_menu_->append(_("Play Stream…"), "win.play-stream");
   primary_menu_->append(_("Mute Everywhere"), "win.mute-everywhere");
   primary_menu_->append(_("Scenes…"), "win.scenes");
@@ -219,7 +221,10 @@ GnomosWindow::GnomosWindow(Gtk::Application& app)
   // "win" actions themselves are untouched. Reassigning the same menu model
   // forces GtkMenuButton to rebuild its popover from scratch, which
   // re-establishes the action binding.
-  signal_map().connect([this] { primary_menu_button_.set_menu_model(primary_menu_); });
+  signal_map().connect([this] {
+    primary_menu_button_.set_menu_model(primary_menu_);
+    keep_running_once_ = false;
+  });
 
   activity_spinner_ = adw_spinner_new();
   gtk_widget_set_margin_start(activity_spinner_, 6);
@@ -763,6 +768,9 @@ GnomosWindow::GnomosWindow(Gtk::Application& app)
   services_nav_section_ = adw_sidebar_section_new();
   g_object_ref(services_nav_section_);
   adw_sidebar_section_set_title(services_nav_section_, _("Services"));
+  local_nav_section_ = adw_sidebar_section_new();
+  g_object_ref(local_nav_section_);
+  adw_sidebar_section_set_title(local_nav_section_, _("This Computer"));
 
   // --- Content: queue/favorites/alarms/library pages. The Now Playing
   // panel (player_bar_) is docked separately, as a bottom bar spanning
@@ -1049,6 +1057,7 @@ GnomosWindow::GnomosWindow(Gtk::Application& app)
   backend_->signal_sleep_timer_changed().connect(sigc::mem_fun(*this, &GnomosWindow::OnSleepTimerChanged));
   backend_->signal_sound_settings_changed().connect(sigc::mem_fun(*this, &GnomosWindow::OnSoundSettingsChanged));
   backend_->signal_error().connect(sigc::mem_fun(*this, &GnomosWindow::OnBackendError));
+  backend_->signal_local_music_changed().connect(sigc::mem_fun(*this, &GnomosWindow::OnLocalMusicChanged));
 
   mpris_ = std::make_unique<MprisService>(*backend_, *this);
   zone_volume_ = std::make_unique<ZoneVolumeService>(*backend_);
@@ -1072,6 +1081,8 @@ GnomosWindow::GnomosWindow(Gtk::Application& app)
   LoadLastFmSettings();
   LoadScenes();
   LoadFallbackIconScaleSetting();
+  LoadLocalMusicFolders();
+  SetupLocalFileDrop();
   // CoverThumbnail's own scale is a static, process-wide default — needs
   // syncing explicitly here for a value loaded from a previous run;
   // SetFallbackIconScale() (the Settings row's own handler) keeps it in
@@ -1093,8 +1104,10 @@ GnomosWindow::GnomosWindow(Gtk::Application& app)
 
 GnomosWindow::~GnomosWindow()
 {
+  local_settings_status_connection_.disconnect();
   g_object_unref(library_nav_section_);
   g_object_unref(services_nav_section_);
+  g_object_unref(local_nav_section_);
 }
 
 void GnomosWindow::OnRefreshClicked()
@@ -1184,6 +1197,8 @@ bool GnomosWindow::OnCloseRequest()
   {
     // non-fatal — just means the window size won't be remembered next launch
   }
+  if (ShouldReallyClose() && !ConfirmCloseWithLocalMusic())
+    return true;  // asked first; the dialog closes again if the user agrees
   if (!ShouldReallyClose())
   {
     // Hide rather than close, so the process (and with it MPRIS control /

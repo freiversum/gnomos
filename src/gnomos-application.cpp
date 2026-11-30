@@ -65,6 +65,7 @@ void GnomosApplication::on_startup()
   set_accels_for_action("win.quit", {"<Control>q"});
   set_accels_for_action("win.close", {"<Control>w"});
   set_accels_for_action("win.search-library", {"<Control>f"});
+  set_accels_for_action("win.open-local-files", {"<Control>o"});
   set_accels_for_action("win.jump-to-current", {"<Control>j"});
   set_accels_for_action("win.toggle-sidebar", {"F9"});
   set_accels_for_action("win.toggle-now-playing", {"<Control>i"});

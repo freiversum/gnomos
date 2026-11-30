@@ -81,6 +81,26 @@ private:
   // nav_sidebar_'s own comment for why the five static items are never
   // rebuilt.
   void RebuildLibraryNavEntries();
+
+  // --- This Computer: music files on this machine (gnomos-window-local.cpp) ---
+  // [local_music] folders in state.ini; the XDG music folder until the
+  // user changes the list (an empty list stays empty).
+  void LoadLocalMusicFolders();
+  // Persists, hands the list to the backend, rescans and updates the
+  // sidebar and an open preferences dialog.
+  void SetLocalMusicFolders(std::vector<std::string> folders);
+  void OnLocalMusicChanged();
+  void UpdateLocalMusicBanner();
+  bool IsBrowsingLocalMusic() const;
+  // win.open-local-files (Ctrl+O): pick files and play them right away.
+  void ShowOpenLocalFilesDialog();
+  // Files dropped onto the window: asks Play Now / Play Next / Add to Queue.
+  void AskHowToPlayFiles(std::vector<std::string> paths);
+  void SetupLocalFileDrop();
+  GtkWidget* BuildLocalMusicSettingsPage();
+  // True if the close may go ahead now. Asks first (and returns false) when
+  // closing for real would cut off a track this computer is serving.
+  bool ConfirmCloseWithLocalMusic();
   void ShowAddAlarmDialog();
   // duplicate: pre-fills every field from *existing (same as editing), but
   // always creates a brand-new alarm rather than updating *existing's own
@@ -259,7 +279,7 @@ private:
   // instead of closing) applies; true once either run_in_background_ is off
   // or "Gnomos beenden" was explicitly chosen, letting the close proceed
   // for real.
-  bool ShouldReallyClose() const { return quitting_ || !run_in_background_; }
+  bool ShouldReallyClose() const { return quitting_ || (!run_in_background_ && !keep_running_once_); }
   // win.quit — the only reachable way to fully terminate once
   // run_in_background_ is on (the window's own close button just hides it).
   void QuitApplication();
@@ -474,6 +494,17 @@ private:
   // survive being detached from nav_sidebar_ when temporarily empty.
   AdwSidebarSection* library_nav_section_ = nullptr;
   AdwSidebarSection* services_nav_section_ = nullptr;
+  // "This Computer" — same ref-keeping as the two above.
+  AdwSidebarSection* local_nav_section_ = nullptr;
+  std::vector<std::string> local_music_folders_;
+  bool local_scan_was_running_ = false;
+  // Set once the user agreed to stop local playback by closing.
+  bool local_close_confirmed_ = false;
+  // "Keep Running" in that dialog: background this one time, whatever
+  // run_in_background_ says. Cleared when the window is shown again.
+  bool keep_running_once_ = false;
+  // Live scan status in an open preferences dialog.
+  sigc::connection local_settings_status_connection_;
 
   // Room/zone list — see room_button_'s own comment on where it's shown
   // now; this pair of widgets is unchanged from when it was the permanent

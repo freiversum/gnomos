@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnomos 0.26.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 15:00+0100\n"
-"PO-Revision-Date: 2026-10-02 14:15+0200\n"
+"POT-Creation-Date: 2026-11-30 11:38+0100\n"
+"PO-Revision-Date: 2026-11-30 12:00+0100\n"
 "Last-Translator: Christoph Langner\n"
 "Language-Team: German\n"
 "Language: de\n"
@@ -25,137 +25,142 @@ msgstr "Gnomos"
 msgid "Control Sonos speakers, including first-generation hardware"
 msgstr "Sonos-Lautsprecher steuern, auch Geräte der ersten Generation"
 
-#: src/backend/noson-backend.cpp:457
+#: src/backend/noson-backend.cpp:479
 msgid "The link was activated but couldn't be saved permanently."
 msgstr ""
 "Verknüpfung wurde aktiviert, konnte aber nicht dauerhaft gespeichert werden."
 
-#: src/backend/noson-backend.cpp:675
+#: src/backend/noson-backend.cpp:697
 msgid "Couldn't add the room to the group."
 msgstr "Raum konnte nicht zur Gruppe hinzugefügt werden."
 
-#: src/backend/noson-backend.cpp:696
+#: src/backend/noson-backend.cpp:718
 msgid "Couldn't group the room."
 msgstr "Raum konnte nicht gruppiert werden."
 
-#: src/backend/noson-backend.cpp:717
+#: src/backend/noson-backend.cpp:739
 msgid "Couldn't remove the room from the group."
 msgstr "Raum konnte nicht aus der Gruppe entfernt werden."
 
-#: src/backend/noson-backend.cpp:865
+#: src/backend/noson-backend.cpp:887
 msgid "Couldn't connect to the Sonos player."
 msgstr "Verbindung zum Sonos-Player fehlgeschlagen."
 
-#: src/backend/noson-backend.cpp:1199
+#: src/backend/noson-backend.cpp:1221
 msgid "Couldn't add the track to favorites."
 msgstr "Titel konnte nicht zu Favoriten hinzugefügt werden."
 
-#: src/backend/noson-backend.cpp:1223
+#: src/backend/noson-backend.cpp:1250
+msgid "Only single tracks from this computer can be saved as a favorite."
+msgstr ""
+"Von diesem Rechner lassen sich nur einzelne Titel als Favorit speichern."
+
+#: src/backend/noson-backend.cpp:1261
 msgid "Couldn't add the entry to favorites."
 msgstr "Eintrag konnte nicht zu Favoriten hinzugefügt werden."
 
-#: src/backend/noson-backend.cpp:1297
+#: src/backend/noson-backend.cpp:1335
 msgid "Line-in isn't supported by this device or couldn't be started."
 msgstr ""
 "Line-In wird von diesem Gerät nicht unterstützt oder konnte nicht gestartet "
 "werden."
 
-#: src/backend/noson-backend.cpp:1310
+#: src/backend/noson-backend.cpp:1348
 msgid "Digital-in isn't supported by this device or couldn't be started."
 msgstr ""
 "Digital-In wird von diesem Gerät nicht unterstützt oder konnte nicht "
 "gestartet werden."
 
-#: src/backend/noson-backend.cpp:1323
+#: src/backend/noson-backend.cpp:1361
 msgid "Couldn't set the sleep timer."
 msgstr "Sleep-Timer konnte nicht gesetzt werden."
 
-#: src/backend/noson-backend.cpp:1483
+#: src/backend/noson-backend.cpp:1521
 msgid "Night mode isn't supported by this device."
 msgstr "Night Mode wird von diesem Gerät nicht unterstützt."
 
-#: src/backend/noson-backend.cpp:1503
+#: src/backend/noson-backend.cpp:1541
 msgid "Couldn't change fixed volume."
 msgstr "Feste Lautstärke konnte nicht geändert werden."
 
-#: src/backend/noson-backend.cpp:1525
+#: src/backend/noson-backend.cpp:1563
 msgid "Couldn't change the sub level."
 msgstr "Sub-Pegel konnte nicht geändert werden."
 
-#: src/backend/noson-backend.cpp:1541
+#: src/backend/noson-backend.cpp:1579
 msgid "Couldn't change autoplay."
 msgstr "Automatische Wiedergabe konnte nicht geändert werden."
 
-#: src/backend/noson-backend.cpp:1567
+#: src/backend/noson-backend.cpp:1605
 msgid "Couldn't change the setting."
 msgstr "Einstellung konnte nicht geändert werden."
 
-#: src/backend/noson-backend.cpp:1581
+#: src/backend/noson-backend.cpp:1619
 msgid "Couldn't change the status light."
 msgstr "Status-LED konnte nicht geändert werden."
 
-#: src/backend/noson-backend.cpp:1674
+#: src/backend/noson-backend.cpp:1713
 msgid "Couldn't remove the track from the queue."
 msgstr "Titel konnte nicht aus der Warteschlange entfernt werden."
 
-#: src/backend/noson-backend.cpp:1746
+#: src/backend/noson-backend.cpp:1785
 msgid "Couldn't remove the tracks from the queue."
 msgstr "Titel konnten nicht aus der Warteschlange entfernt werden."
 
-#: src/backend/noson-backend.cpp:1762 src/backend/noson-backend.cpp:2108
-#: src/backend/noson-backend.cpp:3176
+#: src/backend/noson-backend.cpp:1801 src/backend/noson-backend.cpp:2147
+#: src/backend/noson-backend.cpp:3253
 msgid "Couldn't clear the queue."
 msgstr "Warteschlange konnte nicht geleert werden."
 
-#: src/backend/noson-backend.cpp:1795
+#: src/backend/noson-backend.cpp:1834
 msgid "Couldn't save the queue as a playlist."
 msgstr "Warteschlange konnte nicht als Playlist gespeichert werden."
 
-#: src/backend/noson-backend.cpp:1823
+#: src/backend/noson-backend.cpp:1862
 msgid "Couldn't reorder the queue."
 msgstr "Warteschlange konnte nicht umsortiert werden."
 
-#: src/backend/noson-backend.cpp:1951
+#: src/backend/noson-backend.cpp:1990
 msgid "Couldn't play the favorite."
 msgstr "Favorit konnte nicht abgespielt werden."
 
-#: src/backend/noson-backend.cpp:1983
+#: src/backend/noson-backend.cpp:2022
 msgid "Couldn't add the favorite to the queue."
 msgstr "Favorit konnte nicht zur Warteschlange hinzugefügt werden."
 
-#: src/backend/noson-backend.cpp:1984
+#: src/backend/noson-backend.cpp:2023
 msgid "This favorite can't be added to the queue."
 msgstr "Dieser Favorit kann nicht zur Warteschlange hinzugefügt werden."
 
-#: src/backend/noson-backend.cpp:2019
+#: src/backend/noson-backend.cpp:2058
 msgid "Couldn't add the favorite to play next."
 msgstr "Favorit konnte nicht als nächster Titel eingefügt werden."
 
-#: src/backend/noson-backend.cpp:2020
+#: src/backend/noson-backend.cpp:2059
 msgid "This favorite can't be added to play next."
 msgstr "Dieser Favorit kann nicht als nächster Titel eingefügt werden."
 
-#: src/backend/noson-backend.cpp:2041
+#: src/backend/noson-backend.cpp:2080
 msgid "Couldn't remove the favorite."
 msgstr "Favorit konnte nicht gelöscht werden."
 
-#: src/backend/noson-backend.cpp:2084
+#: src/backend/noson-backend.cpp:2123
 msgid "Couldn't add the favorites to the queue."
 msgstr "Favoriten konnten nicht zur Warteschlange hinzugefügt werden."
 
-#: src/backend/noson-backend.cpp:2125
+#: src/backend/noson-backend.cpp:2164
 msgid "Couldn't play the favorites."
 msgstr "Favoriten konnten nicht abgespielt werden."
 
-#: src/backend/noson-backend.cpp:2270
+#: src/backend/noson-backend.cpp:2309 src/backend/noson-backend.cpp:4829
 msgid "Artists"
 msgstr "Interpreten"
 
-#: src/backend/noson-backend.cpp:2271
+#: src/backend/noson-backend.cpp:2310 src/backend/noson-backend.cpp:4830
 msgid "Albums"
 msgstr "Alben"
 
-#: src/backend/noson-backend.cpp:2272 src/gnomos-window-settings.cpp:1178
+#: src/backend/noson-backend.cpp:2311 src/gnomos-window-settings.cpp:1182
 msgid "Genres"
 msgstr "Genres"
 
@@ -164,37 +169,37 @@ msgstr "Genres"
 #. icon lookup, etc. are all keyed off the object_id prefix or
 #. the item's own subType(), neither of which singles out
 #. ALBUMARTIST specifically over this).
-#: src/backend/noson-backend.cpp:2278
+#: src/backend/noson-backend.cpp:2317
 msgid "Composers"
 msgstr "Komponisten"
 
-#: src/backend/noson-backend.cpp:2279
+#: src/backend/noson-backend.cpp:2318 src/backend/noson-backend.cpp:4831
 msgid "Tracks"
 msgstr "Titel"
 
-#: src/backend/noson-backend.cpp:2280
+#: src/backend/noson-backend.cpp:2319
 msgid "Playlists"
 msgstr "Playlisten"
 
-#: src/backend/noson-backend.cpp:2281
+#: src/backend/noson-backend.cpp:2320
 msgid "Playlists (Local Share)"
 msgstr "Playlisten (lokale Freigabe)"
 
-#: src/backend/noson-backend.cpp:2282
+#: src/backend/noson-backend.cpp:2321
 msgid "Radio Stations"
 msgstr "Radiosender"
 
 #. GnomosWindow recognizes this exact object_id and opens the service
 #. picker/link dialog instead of trying to browse into it.
-#: src/backend/noson-backend.cpp:2305
+#: src/backend/noson-backend.cpp:2344
 msgid "Link Service…"
 msgstr "Dienst verknüpfen…"
 
-#: src/backend/noson-backend.cpp:2330 src/backend/noson-backend.cpp:2862
+#: src/backend/noson-backend.cpp:2382 src/backend/noson-backend.cpp:2919
 msgid "Couldn't initialize the service."
 msgstr "Dienst konnte nicht initialisiert werden."
 
-#: src/backend/noson-backend.cpp:2345
+#: src/backend/noson-backend.cpp:2397
 msgid ""
 "Your sign-in for this service has expired or is incomplete — please link it "
 "again via “Link Service”."
@@ -202,15 +207,15 @@ msgstr ""
 "Anmeldung bei diesem Dienst ist abgelaufen oder unvollständig — bitte über "
 "\"Dienst verknüpfen\" erneut verknüpfen."
 
-#: src/backend/noson-backend.cpp:2513
+#: src/backend/noson-backend.cpp:2565
 msgid "Couldn't update the library."
 msgstr "Bibliothek konnte nicht aktualisiert werden."
 
-#: src/backend/noson-backend.cpp:2605
+#: src/backend/noson-backend.cpp:2657
 msgid "Search failed."
 msgstr "Suche fehlgeschlagen."
 
-#: src/backend/noson-backend.cpp:2802
+#: src/backend/noson-backend.cpp:2859
 msgid ""
 "Your sign-in for this service has expired — please link it again via “Link "
 "Service”."
@@ -218,124 +223,147 @@ msgstr ""
 "Anmeldung bei diesem Dienst ist abgelaufen — bitte über \"Dienst "
 "verknüpfen\" erneut verknüpfen."
 
-#: src/backend/noson-backend.cpp:2803
+#: src/backend/noson-backend.cpp:2860
 msgid "Couldn't browse the service."
 msgstr "Dienst konnte nicht durchsucht werden."
 
-#: src/backend/noson-backend.cpp:2853
+#: src/backend/noson-backend.cpp:2910
 msgid "Service not found."
 msgstr "Dienst nicht gefunden."
 
-#: src/backend/noson-backend.cpp:2877
+#: src/backend/noson-backend.cpp:2934
 msgid "Couldn't start linking."
 msgstr "Verknüpfung konnte nicht gestartet werden."
 
-#: src/backend/noson-backend.cpp:2905
+#: src/backend/noson-backend.cpp:2962
 msgid "Linking isn't finished yet — confirm it in the browser and try again."
 msgstr ""
 "Verknüpfung noch nicht abgeschlossen — bitte im Browser bestätigen und "
 "erneut versuchen."
 
-#: src/backend/noson-backend.cpp:2912
+#: src/backend/noson-backend.cpp:2969
 msgid "Linking failed."
 msgstr "Verknüpfung fehlgeschlagen."
 
-#: src/backend/noson-backend.cpp:2942
+#: src/backend/noson-backend.cpp:2999
 msgid "The link was saved, but the service couldn't be started."
 msgstr "Verknüpfung gespeichert, aber Dienst konnte nicht gestartet werden."
 
-#: src/backend/noson-backend.cpp:2992
+#: src/backend/noson-backend.cpp:3055
 msgid "Couldn't play the track."
 msgstr "Titel konnte nicht abgespielt werden."
 
-#: src/backend/noson-backend.cpp:3018
+#: src/backend/noson-backend.cpp:3083
 msgid "Couldn't add the track to the queue."
 msgstr "Titel konnte nicht zur Warteschlange hinzugefügt werden."
 
-#: src/backend/noson-backend.cpp:3019
+#: src/backend/noson-backend.cpp:3084
 msgid "This track can't be added to the queue."
 msgstr "Dieser Titel kann nicht zur Warteschlange hinzugefügt werden."
 
-#: src/backend/noson-backend.cpp:3048
+#: src/backend/noson-backend.cpp:3115
 msgid "Couldn't add the track to play next."
 msgstr "Titel konnte nicht als nächster Titel eingefügt werden."
 
-#: src/backend/noson-backend.cpp:3049
+#: src/backend/noson-backend.cpp:3116
 msgid "This track can't be added to play next."
 msgstr "Dieser Titel kann nicht als nächster Titel eingefügt werden."
 
-#: src/backend/noson-backend.cpp:3117 src/backend/noson-backend.cpp:3148
+#: src/backend/noson-backend.cpp:3184 src/backend/noson-backend.cpp:3225
 msgid "Couldn't add the tracks to the queue."
 msgstr "Titel konnten nicht zur Warteschlange hinzugefügt werden."
 
-#: src/backend/noson-backend.cpp:3191
+#: src/backend/noson-backend.cpp:3283
 msgid "Couldn't play the tracks."
 msgstr "Titel konnten nicht abgespielt werden."
 
-#: src/backend/noson-backend.cpp:3212
+#: src/backend/noson-backend.cpp:3304
 msgid "Couldn't delete the playlist."
 msgstr "Playlist konnte nicht gelöscht werden."
 
-#: src/backend/noson-backend.cpp:3249
+#: src/backend/noson-backend.cpp:3341
 msgid "Couldn't delete the radio station."
 msgstr "Radiosender konnte nicht gelöscht werden."
 
-#: src/backend/noson-backend.cpp:3318
+#: src/backend/noson-backend.cpp:3419
 msgid "Couldn't add the track to the playlist."
 msgstr "Titel konnte nicht zur Playlist hinzugefügt werden."
 
-#: src/backend/noson-backend.cpp:3319 src/backend/noson-backend.cpp:3348
+#: src/backend/noson-backend.cpp:3420 src/backend/noson-backend.cpp:3449
 msgid "This track can't be added to a playlist."
 msgstr "Dieser Titel kann nicht zu einer Playlist hinzugefügt werden."
 
-#: src/backend/noson-backend.cpp:3349
+#: src/backend/noson-backend.cpp:3450
 msgid "Couldn't create the playlist."
 msgstr "Playlist konnte nicht erstellt werden."
 
-#: src/backend/noson-backend.cpp:3390
+#: src/backend/noson-backend.cpp:3491
 msgid "Couldn't find the newly created playlist."
 msgstr "Neu erstellte Playlist konnte nicht gefunden werden."
 
-#: src/backend/noson-backend.cpp:3402
+#: src/backend/noson-backend.cpp:3503
 msgid "Couldn't add the track to the new playlist."
 msgstr "Titel konnte nicht zur neuen Playlist hinzugefügt werden."
 
-#: src/backend/noson-backend.cpp:3431
+#: src/backend/noson-backend.cpp:3532
 msgid "Couldn't reorder the playlist."
 msgstr "Playlist konnte nicht umsortiert werden."
 
-#: src/backend/noson-backend.cpp:3449
+#: src/backend/noson-backend.cpp:3550
 msgid "Couldn't start the library scan."
 msgstr "Bibliotheks-Scan konnte nicht gestartet werden."
 
-#: src/backend/noson-backend.cpp:3487
+#: src/backend/noson-backend.cpp:3588
 msgid "Couldn't add the radio station."
 msgstr "Radiosender konnte nicht hinzugefügt werden."
 
-#: src/backend/noson-backend.cpp:3792
+#: src/backend/noson-backend.cpp:3893
 msgid "Alarm sound"
 msgstr "Wecker-Ton"
 
-#: src/backend/noson-backend.cpp:3794 src/widgets/favorites-view.cpp:121
+#: src/backend/noson-backend.cpp:3895 src/widgets/favorites-view.cpp:121
 msgid "Untitled Favorite"
 msgstr "Unbenannter Favorit"
 
-#: src/backend/noson-backend.cpp:3814 src/backend/noson-backend.cpp:3839
-#: src/backend/noson-backend.cpp:4032
+#: src/backend/noson-backend.cpp:3915 src/backend/noson-backend.cpp:3940
+#: src/backend/noson-backend.cpp:4133
 msgid "Couldn't update the alarm."
 msgstr "Alarm konnte nicht aktualisiert werden."
 
-#: src/backend/noson-backend.cpp:3858
+#: src/backend/noson-backend.cpp:3959
 msgid "Couldn't delete the alarm."
 msgstr "Alarm konnte nicht gelöscht werden."
 
-#: src/backend/noson-backend.cpp:3908
+#: src/backend/noson-backend.cpp:4009
 msgid "Couldn't preview the alarm sound."
 msgstr "Wecker-Ton konnte nicht getestet werden."
 
-#: src/backend/noson-backend.cpp:3984
+#: src/backend/noson-backend.cpp:4085
 msgid "Couldn't create the alarm."
 msgstr "Alarm konnte nicht erstellt werden."
+
+#: src/backend/noson-backend.cpp:4832
+msgid "Folders"
+msgstr "Ordner"
+
+#: src/backend/noson-backend.cpp:5139
+msgid ""
+"None of these files can be played. Supported formats: FLAC, MP3, Ogg Vorbis, "
+"AAC/ALAC (M4A), WAV and AIFF."
+msgstr ""
+"Keine dieser Dateien lässt sich abspielen. Unterstützt werden FLAC, MP3, Ogg "
+"Vorbis, AAC/ALAC (M4A), WAV und AIFF."
+
+#: src/backend/noson-backend.cpp:5146
+msgid "Couldn't play the files."
+msgstr "Die Dateien konnten nicht abgespielt werden."
+
+#: src/backend/noson-backend.cpp:5153
+#, c-format
+msgid "%u file was skipped because its format isn't supported."
+msgid_plural "%u files were skipped because their format isn't supported."
+msgstr[0] "%u Datei wurde übersprungen, ihr Format wird nicht unterstützt."
+msgstr[1] "%u Dateien wurden übersprungen, ihr Format wird nicht unterstützt."
 
 #: src/global-shortcuts-service.cpp:30 src/gnomos-window-settings.cpp:789
 msgid "Play/Pause"
@@ -353,84 +381,88 @@ msgstr "Nächster Titel"
 msgid "Previous Track"
 msgstr "Vorheriger Titel"
 
-#: src/global-shortcuts-service.cpp:33 src/gnomos-window.cpp:188
+#: src/global-shortcuts-service.cpp:33 src/gnomos-window.cpp:200
 msgid "Mute Everywhere"
 msgstr "Überall stummschalten"
 
-#: src/gnomos-window.cpp:107
+#: src/gnomos-window.cpp:117
 msgid "Show/Hide Sections"
 msgstr "Bereiche ein-/ausblenden"
 
-#: src/gnomos-window.cpp:121 src/gnomos-window.cpp:1138
+#: src/gnomos-window.cpp:131 src/gnomos-window.cpp:1161
 msgid "No Room"
 msgstr "Kein Raum"
 
-#: src/gnomos-window.cpp:123
+#: src/gnomos-window.cpp:133
 msgid "Choose Room"
 msgstr "Raum wählen"
 
-#: src/gnomos-window.cpp:153
+#: src/gnomos-window.cpp:164
 msgid "All rooms muted"
 msgstr "Alle Räume stummgeschaltet"
 
-#: src/gnomos-window.cpp:162
+#: src/gnomos-window.cpp:173
 msgid "Updating library…"
 msgstr "Bibliothek wird aktualisiert…"
 
-#: src/gnomos-window.cpp:187
+#: src/gnomos-window.cpp:198
+msgid "Play Local Files…"
+msgstr "Lokale Dateien abspielen…"
+
+#: src/gnomos-window.cpp:199
 msgid "Play Stream…"
 msgstr "Stream abspielen…"
 
-#: src/gnomos-window.cpp:189
+#: src/gnomos-window.cpp:201
 msgid "Scenes…"
 msgstr "Szenen…"
 
-#: src/gnomos-window.cpp:190
+#: src/gnomos-window.cpp:202
 msgid "Export Radio Station Favorites…"
 msgstr "Radiosender-Favoriten exportieren…"
 
-#: src/gnomos-window.cpp:191
+#: src/gnomos-window.cpp:203
 msgid "Import Radio Station Favorites…"
 msgstr "Radiosender-Favoriten importieren…"
 
-#: src/gnomos-window.cpp:192
+#: src/gnomos-window.cpp:204
 msgid "Import M3U/PLS Playlist…"
 msgstr "M3U/PLS-Playlist importieren…"
 
-#: src/gnomos-window.cpp:193
+#: src/gnomos-window.cpp:205
 msgid "Update Library"
 msgstr "Bibliothek aktualisieren"
 
-#: src/gnomos-window.cpp:194
+#: src/gnomos-window.cpp:206
 msgid "Mini Player…"
 msgstr "Mini-Player…"
 
-#: src/gnomos-window.cpp:195 src/gnomos-window-settings.cpp:809
+#: src/gnomos-window.cpp:207 src/gnomos-window-settings.cpp:810
 #: src/widgets/settings-dialog.cpp:33 src/widgets/settings-dialog.cpp:64
 msgid "Preferences"
 msgstr "Einstellungen"
 
-#: src/gnomos-window.cpp:196 src/gnomos-window-settings.cpp:810
+#: src/gnomos-window.cpp:208 src/gnomos-window-settings.cpp:811
 msgid "Keyboard Shortcuts"
 msgstr "Tastenkürzel"
 
-#: src/gnomos-window.cpp:197
+#: src/gnomos-window.cpp:209
 msgid "About Gnomos"
 msgstr "Über Gnomos"
 
-#: src/gnomos-window.cpp:198 src/gnomos-window-settings.cpp:812
+#: src/gnomos-window.cpp:210 src/gnomos-window-settings.cpp:813
 msgid "Quit Gnomos"
 msgstr "Gnomos beenden"
 
-#: src/gnomos-window.cpp:200
+#: src/gnomos-window.cpp:212
 msgid "Main Menu"
 msgstr "Hauptmenü"
 
-#: src/gnomos-window.cpp:217
+#: src/gnomos-window.cpp:232
 msgid "Waiting for the Sonos system…"
 msgstr "Sonos-System antwortet …"
 
-#: src/gnomos-window.cpp:224
+#: src/gnomos-window.cpp:239
 msgid "Search for Sonos Devices"
 msgstr "Sonos-Geräte suchen"
 
@@ -441,11 +473,11 @@ msgstr "Sonos-Geräte suchen"
 #. onGroupAllZoneClicked -> zoneList.selectAll()), minus the rooms the
 #. per-row switches now also refuse to touch directly — see
 #. RebuildGroupingPopover()'s own comment.
-#: src/gnomos-window.cpp:258
+#: src/gnomos-window.cpp:273
 msgid "Group All Rooms"
 msgstr "Alle Räume gruppieren"
 
-#: src/gnomos-window.cpp:261
+#: src/gnomos-window.cpp:276
 msgid ""
 "Adds every free room — rooms already grouped with another room stay as they "
 "are"
@@ -456,83 +488,83 @@ msgstr ""
 #. Symmetric counterpart — removes every *other* member of the current
 #. group (leaving the coordinator standalone), reusing the exact same
 #. RemoveRoomFromGroup() each per-room switch already calls.
-#: src/gnomos-window.cpp:283
+#: src/gnomos-window.cpp:298
 msgid "Ungroup"
 msgstr "Gruppe auflösen"
 
-#: src/gnomos-window.cpp:314
+#: src/gnomos-window.cpp:329
 msgid "Group Rooms"
 msgstr "Räume gruppieren"
 
-#: src/gnomos-window.cpp:324
+#: src/gnomos-window.cpp:339
 msgid "Line In"
 msgstr "Line-In"
 
-#: src/gnomos-window.cpp:330
+#: src/gnomos-window.cpp:345
 msgid "Digital In"
 msgstr "Digital-In"
 
-#: src/gnomos-window.cpp:344
+#: src/gnomos-window.cpp:359
 msgid "Input"
 msgstr "Eingang"
 
-#: src/gnomos-window.cpp:360 src/gnomos-window.cpp:595
+#: src/gnomos-window.cpp:375 src/gnomos-window.cpp:610
 msgid "Off"
 msgstr "Aus"
 
-#: src/gnomos-window.cpp:361 src/gnomos-window-rooms.cpp:536
+#: src/gnomos-window.cpp:376 src/gnomos-window-rooms.cpp:536
 msgid "15 Minutes"
 msgstr "15 Minuten"
 
-#: src/gnomos-window.cpp:362 src/gnomos-window-rooms.cpp:537
+#: src/gnomos-window.cpp:377 src/gnomos-window-rooms.cpp:537
 msgid "30 Minutes"
 msgstr "30 Minuten"
 
-#: src/gnomos-window.cpp:363
+#: src/gnomos-window.cpp:378
 msgid "45 Minutes"
 msgstr "45 Minuten"
 
-#: src/gnomos-window.cpp:364
+#: src/gnomos-window.cpp:379
 msgid "60 Minutes"
 msgstr "60 Minuten"
 
-#: src/gnomos-window.cpp:365
+#: src/gnomos-window.cpp:380
 msgid "90 Minutes"
 msgstr "90 Minuten"
 
-#: src/gnomos-window.cpp:383
+#: src/gnomos-window.cpp:398
 msgid "Sleep Timer"
 msgstr "Sleep-Timer"
 
-#: src/gnomos-window.cpp:404
+#: src/gnomos-window.cpp:419
 msgid "Bass"
 msgstr "Bässe"
 
-#: src/gnomos-window.cpp:413
+#: src/gnomos-window.cpp:428
 msgid "Treble"
 msgstr "Höhen"
 
-#: src/gnomos-window.cpp:422
+#: src/gnomos-window.cpp:437
 msgid "Reset Bass/Treble"
 msgstr "Bässe/Höhen zurücksetzen"
 
-#: src/gnomos-window.cpp:434
+#: src/gnomos-window.cpp:449
 msgid "Sub Level"
 msgstr "Sub-Pegel"
 
-#: src/gnomos-window.cpp:446
+#: src/gnomos-window.cpp:461
 msgid "Loudness"
 msgstr "Loudness"
 
-#: src/gnomos-window.cpp:464
+#: src/gnomos-window.cpp:479
 msgid "Night Mode"
 msgstr "Night Mode"
 
-#: src/gnomos-window.cpp:479
+#: src/gnomos-window.cpp:494
 msgid "Fixed Volume (Line Out)"
 msgstr "Feste Lautstärke (Line-Out)"
 
-#: src/gnomos-window.cpp:485
+#: src/gnomos-window.cpp:500
 msgid ""
 "Ignores its own volume control — for connecting to an amplifier with its own "
 "volume"
@@ -540,15 +572,15 @@ msgstr ""
 "Ignoriert die eigene Lautstärkeregelung — für den Anschluss an einen "
 "Verstärker mit eigener Lautstärke"
 
-#: src/gnomos-window.cpp:514
+#: src/gnomos-window.cpp:529
 msgid "Advanced"
 msgstr "Erweitert"
 
-#: src/gnomos-window.cpp:537
+#: src/gnomos-window.cpp:552
 msgid "Autoplay (Line In)"
 msgstr "Autoplay (Line-In)"
 
-#: src/gnomos-window.cpp:543
+#: src/gnomos-window.cpp:558
 msgid ""
 "Starts playing here automatically as soon as a line-in signal reaches this "
 "device"
@@ -556,23 +588,23 @@ msgstr ""
 "Startet automatisch die Wiedergabe hier, sobald ein Line-In-Signal an diesem "
 "Gerät anliegt"
 
-#: src/gnomos-window.cpp:554
+#: src/gnomos-window.cpp:569
 msgid "Custom Autoplay Volume"
 msgstr "Eigene Autoplay-Lautstärke"
 
-#: src/gnomos-window.cpp:568
+#: src/gnomos-window.cpp:583
 msgid "Autoplay Volume"
 msgstr "Autoplay-Lautstärke"
 
-#: src/gnomos-window.cpp:588
+#: src/gnomos-window.cpp:603
 msgid "Status Light"
 msgstr "Status-LED"
 
-#: src/gnomos-window.cpp:592
+#: src/gnomos-window.cpp:607
 msgid "On"
 msgstr "An"
 
-#: src/gnomos-window.cpp:605 src/gnomos-window-rooms.cpp:567
+#: src/gnomos-window.cpp:620 src/gnomos-window-rooms.cpp:567
 msgid "Sound"
 msgstr "Klang"
 
@@ -582,7 +614,7 @@ msgstr "Klang"
 #. grouping_popover_'s own room list already uses, rather than the
 #. set_vexpand(true)/set_min_content_width() sizing appropriate for a
 #. permanent panel this used to have. ---
-#: src/gnomos-window.cpp:617
+#: src/gnomos-window.cpp:632
 msgid ""
 "No Sonos devices found.\n"
 "Click Refresh."
@@ -590,123 +622,128 @@ msgstr ""
 "Keine Sonos-Geräte gefunden.\n"
 "Klicke auf Aktualisieren."
 
-#: src/gnomos-window.cpp:683 src/gnomos-window.cpp:763
+#: src/gnomos-window.cpp:698 src/gnomos-window.cpp:781
 msgid "Queue"
 msgstr "Warteschlange"
 
-#: src/gnomos-window.cpp:684 src/gnomos-window.cpp:765
+#: src/gnomos-window.cpp:699 src/gnomos-window.cpp:783
 msgid "Favorites"
 msgstr "Favoriten"
 
-#: src/gnomos-window.cpp:685 src/gnomos-window.cpp:767
+#: src/gnomos-window.cpp:700 src/gnomos-window.cpp:785
 msgid "Alarms"
 msgstr "Alarme"
 
-#: src/gnomos-window.cpp:686 src/gnomos-window.cpp:769
+#: src/gnomos-window.cpp:701 src/gnomos-window.cpp:787
 msgid "History"
 msgstr "Verlauf"
 
-#: src/gnomos-window.cpp:687 src/gnomos-window.cpp:726
-#: src/gnomos-window.cpp:734 src/gnomos-window.cpp:771
-#: src/gnomos-window.cpp:816 src/gnomos-window.cpp:817
-#: src/gnomos-window-library.cpp:133 src/gnomos-window-settings.cpp:1238
+#: src/gnomos-window.cpp:702 src/gnomos-window.cpp:741
+#: src/gnomos-window.cpp:749 src/gnomos-window.cpp:789
+#: src/gnomos-window.cpp:834 src/gnomos-window.cpp:835
+#: src/gnomos-window-library.cpp:138 src/gnomos-window-settings.cpp:1242
 msgid "Library"
 msgstr "Bibliothek"
 
-#: src/gnomos-window.cpp:755 src/gnomos-window-settings.cpp:767
+#: src/gnomos-window.cpp:770 src/gnomos-window-settings.cpp:767
 msgid "Services"
 msgstr "Dienste"
 
-#: src/gnomos-window.cpp:776 src/gnomos-window.cpp:787
-#: src/gnomos-window.cpp:824 src/gnomos-window.cpp:852
+#: src/gnomos-window.cpp:773 src/gnomos-window-settings.cpp:1244
+msgid "This Computer"
+msgstr "Dieser Rechner"
+
+#: src/gnomos-window.cpp:794 src/gnomos-window.cpp:805
+#: src/gnomos-window.cpp:842 src/gnomos-window.cpp:870
 msgid "Added to queue"
 msgstr "Zur Warteschlange hinzugefügt"
 
-#: src/gnomos-window.cpp:780 src/gnomos-window.cpp:828
+#: src/gnomos-window.cpp:798 src/gnomos-window.cpp:846
 msgid "Added to play next"
 msgstr "Als Nächstes hinzugefügt"
 
-#: src/gnomos-window.cpp:832
+#: src/gnomos-window.cpp:850
 msgid "Added to favorites"
 msgstr "Zu Favoriten hinzugefügt"
 
-#: src/gnomos-window.cpp:1205
+#: src/gnomos-window.cpp:1230
 msgid "No Sonos device found on the network."
 msgstr "Kein Sonos-Gerät im Netzwerk gefunden."
 
-#: src/gnomos-window.cpp:1312 src/gnomos-window-rooms.cpp:223
+#: src/gnomos-window.cpp:1337 src/gnomos-window-rooms.cpp:223
 #: src/gnomos-window-rooms.cpp:356
 msgid "Gen 1"
 msgstr "Gen 1"
 
-#: src/gnomos-window.cpp:1335 src/gnomos-window-rooms.cpp:321
+#: src/gnomos-window.cpp:1360 src/gnomos-window-rooms.cpp:321
 msgid "Device Info"
 msgstr "Geräteinfo"
 
-#: src/gnomos-window.cpp:1454
+#: src/gnomos-window.cpp:1479
 msgid "Paused"
 msgstr "Pausiert"
 
-#: src/gnomos-window.cpp:1465 src/gnomos-window-history.cpp:458
+#: src/gnomos-window.cpp:1490 src/gnomos-window-history.cpp:458
 #: src/widgets/playback-ui.cpp:37
 msgid "Pause"
 msgstr "Pause"
 
-#: src/gnomos-window.cpp:1465 src/gnomos-window-history.cpp:458
-#: src/gnomos-window-library.cpp:449 src/gnomos-window-settings.cpp:788
-#: src/widgets/playback-ui.cpp:37
+#: src/gnomos-window.cpp:1490 src/gnomos-window-history.cpp:458
+#: src/gnomos-window-library.cpp:469 src/gnomos-window-local.cpp:173
+#: src/gnomos-window-settings.cpp:788 src/widgets/playback-ui.cpp:37
 msgid "Play"
 msgstr "Abspielen"
 
-#: src/gnomos-window.cpp:1560 src/gnomos-window-history.cpp:385
+#: src/gnomos-window.cpp:1585 src/gnomos-window-history.cpp:385
 #: src/mini-player-window.cpp:207 src/widgets/history-view.cpp:69
 #: src/widgets/now-playing-view.cpp:702 src/widgets/now-playing-view.cpp:834
-#: src/widgets/player-bar.cpp:331 src/widgets/queue-view.cpp:141
+#: src/widgets/player-bar.cpp:331 src/widgets/queue-view.cpp:150
 msgid "Unknown Track"
 msgstr "Unbekannter Titel"
 
-#: src/gnomos-window.cpp:1572
+#: src/gnomos-window.cpp:1597
 msgid "Alarm ringing"
 msgstr "Wecker klingelt"
 
 #. A little sunrise: the title sits on a night-to-dawn gradient that
 #. slowly drifts (style.css, .alarm-sunrise). Stays until stopped or
 #. dismissed rather than timing out like an ordinary toast.
-#: src/gnomos-window.cpp:1576
+#: src/gnomos-window.cpp:1601
 msgid "Good morning – your alarm is ringing"
 msgstr "Guten Morgen – der Wecker klingelt"
 
-#: src/gnomos-window.cpp:1580
+#: src/gnomos-window.cpp:1605
 msgid "Stop"
 msgstr "Stoppen"
 
-#: src/gnomos-window.cpp:1587
+#: src/gnomos-window.cpp:1612
 msgid "The device reports a playback error."
 msgstr "Gerät meldet einen Wiedergabefehler."
 
-#: src/gnomos-window.cpp:1870 src/widgets/queue-view.cpp:37
+#: src/gnomos-window.cpp:1895 src/widgets/queue-view.cpp:44
 msgid "Save as Playlist"
 msgstr "Als Playlist speichern"
 
-#: src/gnomos-window.cpp:1879
+#: src/gnomos-window.cpp:1904
 msgid "Playlist name"
 msgstr "Name der Playlist"
 
-#: src/gnomos-window.cpp:1890 src/gnomos-window.cpp:2048
-#: src/gnomos-window-history.cpp:597 src/gnomos-window-library.cpp:386
-#: src/gnomos-window-library.cpp:447 src/gnomos-window-library.cpp:956
-#: src/gnomos-window-library.cpp:1295 src/gnomos-window-library.cpp:1374
-#: src/gnomos-window-library.cpp:1440 src/gnomos-window-rooms.cpp:617
+#: src/gnomos-window.cpp:1915 src/gnomos-window.cpp:2073
+#: src/gnomos-window-history.cpp:597 src/gnomos-window-library.cpp:406
+#: src/gnomos-window-library.cpp:467 src/gnomos-window-library.cpp:976
+#: src/gnomos-window-library.cpp:1315 src/gnomos-window-library.cpp:1394
+#: src/gnomos-window-library.cpp:1460 src/gnomos-window-local.cpp:225
+#: src/gnomos-window-local.cpp:407 src/gnomos-window-rooms.cpp:617
 #: src/gnomos-window-settings.cpp:566
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#: src/gnomos-window.cpp:1892 src/gnomos-window-history.cpp:602
-#: src/gnomos-window-library.cpp:1297 src/gnomos-window-rooms.cpp:619
+#: src/gnomos-window.cpp:1917 src/gnomos-window-history.cpp:602
+#: src/gnomos-window-library.cpp:1317 src/gnomos-window-rooms.cpp:619
 msgid "Save"
 msgstr "Speichern"
 
-#: src/gnomos-window.cpp:1941
+#: src/gnomos-window.cpp:1966
 msgid ""
 "Enter a Last.fm API key in Preferences → General → Scrobbling to load a "
 "biography."
@@ -714,45 +751,45 @@ msgstr ""
 "Last.fm-API-Schlüssel in Einstellungen → Allgemein → Scrobbling eintragen, "
 "um eine Biografie zu laden."
 
-#: src/gnomos-window.cpp:1942
+#: src/gnomos-window.cpp:1967
 msgid "Loading biography…"
 msgstr "Biografie wird geladen …"
 
-#: src/gnomos-window.cpp:1966
+#: src/gnomos-window.cpp:1991
 msgid "No biography found."
 msgstr "Keine Biografie gefunden."
 
-#: src/gnomos-window.cpp:1972
+#: src/gnomos-window.cpp:1997
 msgid "Similar Artists"
 msgstr "Ähnliche Interpreten"
 
-#: src/gnomos-window.cpp:1986
+#: src/gnomos-window.cpp:2011
 msgid "Loading…"
 msgstr "Wird geladen …"
 
-#: src/gnomos-window.cpp:2004
+#: src/gnomos-window.cpp:2029
 msgid "No similar artists found."
 msgstr "Keine ähnlichen Interpreten gefunden."
 
-#: src/gnomos-window.cpp:2027 src/widgets/history-view.cpp:92
+#: src/gnomos-window.cpp:2052 src/widgets/history-view.cpp:92
 msgid "Search in Library"
 msgstr "In der Bibliothek suchen"
 
-#: src/gnomos-window.cpp:2068
+#: src/gnomos-window.cpp:2093
 msgid "Clear Queue?"
 msgstr "Warteschlange leeren?"
 
-#: src/gnomos-window.cpp:2069
+#: src/gnomos-window.cpp:2094
 msgid "Remove all tracks from the queue? This can't be undone."
 msgstr ""
 "Alle Titel aus der Warteschlange entfernen? Das kann nicht rückgängig "
 "gemacht werden."
 
-#: src/gnomos-window.cpp:2070
+#: src/gnomos-window.cpp:2095
 msgid "Clear"
 msgstr "Leeren"
 
-#: src/gnomos-window.cpp:2075
+#: src/gnomos-window.cpp:2100
 #, c-format
 msgid "Remove %zu track from the queue? This can't be undone."
 msgid_plural "Remove %zu tracks from the queue? This can't be undone."
@@ -763,11 +800,11 @@ msgstr[1] ""
 "%zu Titel aus der Warteschlange entfernen? Das kann nicht rückgängig gemacht "
 "werden."
 
-#: src/gnomos-window.cpp:2078
+#: src/gnomos-window.cpp:2103
 msgid "Remove Selected?"
 msgstr "Ausgewählte entfernen?"
 
-#: src/gnomos-window.cpp:2078 src/gnomos-window-library.cpp:873
+#: src/gnomos-window.cpp:2103 src/gnomos-window-library.cpp:893
 msgid "Remove"
 msgstr "Entfernen"
 
@@ -804,12 +841,12 @@ msgstr "Anwenden"
 msgid "Scene “%s” applied"
 msgstr "Szene „%s“ angewendet"
 
-#: src/gnomos-window-history.cpp:552 src/gnomos-window-library.cpp:885
-#: src/gnomos-window-rooms.cpp:750 src/widgets/library-view.cpp:433
+#: src/gnomos-window-history.cpp:552 src/gnomos-window-library.cpp:905
+#: src/gnomos-window-rooms.cpp:750 src/widgets/library-view.cpp:444
 msgid "Delete"
 msgstr "Löschen"
 
-#: src/gnomos-window-history.cpp:564 src/gnomos-window-library.cpp:1222
+#: src/gnomos-window-history.cpp:564 src/gnomos-window-library.cpp:1242
 #: src/gnomos-window-rooms.cpp:416
 msgid "Close"
 msgstr "Schließen"
@@ -827,41 +864,47 @@ msgstr "Name der Szene"
 msgid "Scene “%s” saved"
 msgstr "Szene „%s“ gespeichert"
 
-#: src/gnomos-window-library.cpp:320
+#. "Albums" alone would read like the Sonos library's own albums.
+#: src/gnomos-window-library.cpp:131
+#, c-format
+msgid "%s · This Computer"
+msgstr "%s · Dieser Rechner"
+
+#: src/gnomos-window-library.cpp:340
 msgid "Library scan finished"
 msgstr "Bibliotheks-Scan abgeschlossen"
 
-#: src/gnomos-window-library.cpp:321
+#: src/gnomos-window-library.cpp:341
 #, c-format
 msgid "Library scan failed: %s"
 msgstr "Bibliotheks-Scan fehlgeschlagen: %s"
 
-#: src/gnomos-window-library.cpp:341
+#: src/gnomos-window-library.cpp:361
 msgid "No services available to link."
 msgstr "Keine verknüpfbaren Dienste gefunden."
 
-#: src/gnomos-window-library.cpp:346
+#: src/gnomos-window-library.cpp:366
 msgid "Link Service"
 msgstr "Dienst verknüpfen"
 
-#: src/gnomos-window-library.cpp:355
+#: src/gnomos-window-library.cpp:375
 msgid "Service"
 msgstr "Dienst"
 
-#: src/gnomos-window-library.cpp:376
+#: src/gnomos-window-library.cpp:396
 msgid "A link will open next, which you finish in a browser."
 msgstr ""
 "Danach öffnet sich ein Link, den du in einem Browser abschließen musst."
 
-#: src/gnomos-window-library.cpp:388
+#: src/gnomos-window-library.cpp:408
 msgid "Start Linking"
 msgstr "Verknüpfung starten"
 
-#: src/gnomos-window-library.cpp:411
+#: src/gnomos-window-library.cpp:431
 msgid "Play Stream"
 msgstr "Stream abspielen"
 
-#: src/gnomos-window-library.cpp:421
+#: src/gnomos-window-library.cpp:441
 msgid ""
 "Plays a stream address once without saving it — for a permanent station, see "
 "“Add Radio Station”."
@@ -869,88 +912,88 @@ msgstr ""
 "Spielt eine Stream-Adresse einmalig ab, ohne sie zu speichern — für einen "
 "dauerhaften Sender siehe „Radiosender hinzufügen“."
 
-#: src/gnomos-window-library.cpp:428
+#: src/gnomos-window-library.cpp:448
 msgid "Stream address"
 msgstr "Stream-Adresse"
 
-#: src/gnomos-window-library.cpp:436
+#: src/gnomos-window-library.cpp:456
 msgid "Title (optional)"
 msgstr "Titel (optional)"
 
-#: src/gnomos-window-library.cpp:440
+#: src/gnomos-window-library.cpp:460
 msgid "Shown while playing"
 msgstr "Wird in der Wiedergabe angezeigt"
 
-#: src/gnomos-window-library.cpp:477
+#: src/gnomos-window-library.cpp:497
 msgid "No radio station favorites to export"
 msgstr "Keine Radiosender-Favoriten zum Exportieren"
 
-#: src/gnomos-window-library.cpp:482
+#: src/gnomos-window-library.cpp:502
 msgid "Export Radio Station Favorites"
 msgstr "Radiosender-Favoriten exportieren"
 
-#: src/gnomos-window-library.cpp:524
+#: src/gnomos-window-library.cpp:544
 #, c-format
 msgid "%zu radio station exported"
 msgid_plural "%zu radio stations exported"
 msgstr[0] "%zu Radiosender exportiert"
 msgstr[1] "%zu Radiosender exportiert"
 
-#: src/gnomos-window-library.cpp:529
+#: src/gnomos-window-library.cpp:549
 msgid "Export failed"
 msgstr "Export fehlgeschlagen"
 
-#: src/gnomos-window-library.cpp:542
+#: src/gnomos-window-library.cpp:562
 msgid "Import Radio Station Favorites"
 msgstr "Radiosender-Favoriten importieren"
 
-#: src/gnomos-window-library.cpp:544
+#: src/gnomos-window-library.cpp:564
 msgid "JSON files"
 msgstr "JSON-Dateien"
 
-#: src/gnomos-window-library.cpp:566 src/gnomos-window-library.cpp:825
+#: src/gnomos-window-library.cpp:586 src/gnomos-window-library.cpp:845
 msgid "Couldn't read the file"
 msgstr "Datei konnte nicht gelesen werden"
 
-#: src/gnomos-window-library.cpp:579
+#: src/gnomos-window-library.cpp:599
 msgid "The file isn't a valid backup JSON"
 msgstr "Datei ist kein gültiges Sicherungs-JSON"
 
-#: src/gnomos-window-library.cpp:610
+#: src/gnomos-window-library.cpp:630
 #, c-format
 msgid "%zu radio station imported"
 msgid_plural "%zu radio stations imported"
 msgstr[0] "%zu Radiosender importiert"
 msgstr[1] "%zu Radiosender importiert"
 
-#: src/gnomos-window-library.cpp:612
+#: src/gnomos-window-library.cpp:632
 msgid "No radio stations found in this file"
 msgstr "Keine Radiosender in dieser Datei gefunden"
 
-#: src/gnomos-window-library.cpp:799
+#: src/gnomos-window-library.cpp:819
 msgid "Import M3U/PLS Playlist"
 msgstr "M3U/PLS-Playlist importieren"
 
-#: src/gnomos-window-library.cpp:801
+#: src/gnomos-window-library.cpp:821
 msgid "Playlist files"
 msgstr "Playlist-Dateien"
 
-#: src/gnomos-window-library.cpp:836
+#: src/gnomos-window-library.cpp:856
 msgid "No entries found in this playlist file"
 msgstr "Keine Einträge in dieser Playlist-Datei gefunden"
 
-#: src/gnomos-window-library.cpp:840
+#: src/gnomos-window-library.cpp:860
 msgid "Matching playlist…"
 msgstr "Playlist wird abgeglichen …"
 
-#: src/gnomos-window-library.cpp:853
+#: src/gnomos-window-library.cpp:873
 #, c-format
 msgid "The track wasn't found in the library"
 msgid_plural "None of the %zu tracks were found in the library"
 msgstr[0] "Der Titel wurde nicht in der Bibliothek gefunden"
 msgstr[1] "Keiner der %zu Titel wurde in der Bibliothek gefunden"
 
-#: src/gnomos-window-library.cpp:859
+#: src/gnomos-window-library.cpp:879
 #, c-format
 msgid "%zu of %zu track added to the queue — save it as a playlist from there"
 msgid_plural ""
@@ -962,79 +1005,79 @@ msgstr[1] ""
 "%zu von %zu Titeln zur Warteschlange hinzugefügt — als Playlist speichern "
 "über die Warteschlange möglich"
 
-#: src/gnomos-window-library.cpp:871
+#: src/gnomos-window-library.cpp:891
 #, c-format
 msgid "Really remove “%s” from your favorites?"
 msgstr "„%s“ wirklich aus den Favoriten löschen?"
 
-#: src/gnomos-window-library.cpp:872
+#: src/gnomos-window-library.cpp:892
 msgid "Really remove this favorite?"
 msgstr "Diesen Favoriten wirklich löschen?"
 
-#: src/gnomos-window-library.cpp:873
+#: src/gnomos-window-library.cpp:893
 msgid "Remove Favorite?"
 msgstr "Favorit löschen?"
 
-#: src/gnomos-window-library.cpp:881
+#: src/gnomos-window-library.cpp:901
 #, c-format
 msgid "Really delete “%s”?"
 msgstr "„%s“ wirklich löschen?"
 
-#: src/gnomos-window-library.cpp:882
+#: src/gnomos-window-library.cpp:902
 msgid "Really delete this radio station?"
 msgstr "Diesen Radiosender wirklich löschen?"
 
-#: src/gnomos-window-library.cpp:883
+#: src/gnomos-window-library.cpp:903
 msgid "Really delete this playlist?"
 msgstr "Diese Playlist wirklich löschen?"
 
-#: src/gnomos-window-library.cpp:884
+#: src/gnomos-window-library.cpp:904
 msgid "Delete Radio Station?"
 msgstr "Radiosender löschen?"
 
-#: src/gnomos-window-library.cpp:884
+#: src/gnomos-window-library.cpp:904
 msgid "Delete Playlist?"
 msgstr "Playlist löschen?"
 
-#: src/gnomos-window-library.cpp:915 src/widgets/library-view.cpp:452
+#: src/gnomos-window-library.cpp:935 src/widgets/library-view.cpp:463
 msgid "Add to Playlist"
 msgstr "Zu Playlist hinzufügen"
 
-#: src/gnomos-window-library.cpp:924
+#: src/gnomos-window-library.cpp:944
 msgid "Playlist"
 msgstr "Playlist"
 
-#: src/gnomos-window-library.cpp:937
+#: src/gnomos-window-library.cpp:957
 msgid "New Playlist…"
 msgstr "Neue Playlist…"
 
-#: src/gnomos-window-library.cpp:939 src/widgets/library-view.cpp:471
-#: src/widgets/library-view.cpp:561
+#: src/gnomos-window-library.cpp:959 src/widgets/library-view.cpp:482
+#: src/widgets/library-view.cpp:572
 msgid "Untitled"
 msgstr "Unbenannt"
 
-#: src/gnomos-window-library.cpp:949
+#: src/gnomos-window-library.cpp:969
 msgid "Name for “New Playlist…”"
 msgstr "Name für „Neue Playlist…“"
 
-#: src/gnomos-window-library.cpp:959 src/gnomos-window-library.cpp:1134
-#: src/gnomos-window-library.cpp:1206
+#: src/gnomos-window-library.cpp:979 src/gnomos-window-library.cpp:1154
+#: src/gnomos-window-library.cpp:1226 src/gnomos-window-local.cpp:316
 msgid "Add"
 msgstr "Hinzufügen"
 
-#: src/gnomos-window-library.cpp:975
+#: src/gnomos-window-library.cpp:995
 msgid "Playlist created and track added"
 msgstr "Playlist erstellt und Titel hinzugefügt"
 
-#: src/gnomos-window-library.cpp:982
+#: src/gnomos-window-library.cpp:1002
 msgid "Added to playlist"
 msgstr "Zu Playlist hinzugefügt"
 
-#: src/gnomos-window-library.cpp:998 src/widgets/library-view.cpp:152
+#: src/gnomos-window-library.cpp:1018 src/widgets/library-view.cpp:156
 msgid "Add Radio Station"
 msgstr "Radiosender hinzufügen"
 
-#: src/gnomos-window-library.cpp:1008
+#: src/gnomos-window-library.cpp:1028
 msgid ""
 "Searches the public station directory at radio-browser.info — a real request "
 "over the internet, not a local Sonos query."
@@ -1042,68 +1085,68 @@ msgstr ""
 "Durchsucht das öffentliche Senderverzeichnis von radio-browser.info — eine "
 "echte Abfrage über das Internet, kein lokaler Sonos-Zugriff."
 
-#: src/gnomos-window-library.cpp:1017
+#: src/gnomos-window-library.cpp:1037
 msgid "Station name… (empty = most popular)"
 msgstr "Sendername… (leer = beliebteste Sender)"
 
 #. Populated once FetchCountries() resolves — "Alle Länder" (no filter) is
 #. always index 0 regardless, so search can fire before the country list
 #. itself has even loaded.
-#: src/gnomos-window-library.cpp:1023
+#: src/gnomos-window-library.cpp:1043
 msgid "All Countries"
 msgstr "Alle Länder"
 
 #. Same index-0-is-"no filter" convention as country_dropdown, populated
 #. once FetchTags() resolves — see genres' own comment below.
-#: src/gnomos-window-library.cpp:1028
+#: src/gnomos-window-library.cpp:1048
 msgid "All Genres"
 msgstr "Alle Genres"
 
-#: src/gnomos-window-library.cpp:1072
+#: src/gnomos-window-library.cpp:1092
 #, c-format
 msgid "“%s” added"
 msgstr "„%s“ hinzugefügt"
 
-#: src/gnomos-window-library.cpp:1093
+#: src/gnomos-window-library.cpp:1113
 msgid "No stations found."
 msgstr "Keine Sender gefunden."
 
-#: src/gnomos-window-library.cpp:1118
+#: src/gnomos-window-library.cpp:1138
 #, c-format
 msgid "%u kbps"
 msgstr "%u kbit/s"
 
-#: src/gnomos-window-library.cpp:1189
+#: src/gnomos-window-library.cpp:1209
 msgid "Enter Manually (Name and Stream URL)"
 msgstr "Manuell eingeben (Name und Stream-URL)"
 
-#: src/gnomos-window-library.cpp:1193
+#: src/gnomos-window-library.cpp:1213
 msgid "Name"
 msgstr "Name"
 
-#: src/gnomos-window-library.cpp:1199
+#: src/gnomos-window-library.cpp:1219
 msgid "Stream URL"
 msgstr "Stream-URL"
 
-#: src/gnomos-window-library.cpp:1253 src/gnomos-window-settings.cpp:942
-#: src/widgets/library-view.cpp:435
+#: src/gnomos-window-library.cpp:1273 src/gnomos-window-settings.cpp:946
+#: src/widgets/library-view.cpp:446
 msgid "Notifications"
 msgstr "Benachrichtigungen"
 
-#: src/gnomos-window-library.cpp:1253
+#: src/gnomos-window-library.cpp:1273
 #, c-format
 msgid "Notifications: %s"
 msgstr "Benachrichtigungen: %s"
 
-#: src/gnomos-window-library.cpp:1263
+#: src/gnomos-window-library.cpp:1283
 msgid "Report track changes for this station"
 msgstr "Titelwechsel für diesen Sender melden"
 
-#: src/gnomos-window-library.cpp:1267
+#: src/gnomos-window-library.cpp:1287
 msgid "Regex filter (optional)"
 msgstr "Regex-Filter (optional)"
 
-#: src/gnomos-window-library.cpp:1285
+#: src/gnomos-window-library.cpp:1305
 msgid ""
 "Only content matching this pattern is passed on to MPRIS and the history — "
 "ads and station idents in between are ignored. Empty = everything is passed "
@@ -1113,24 +1156,24 @@ msgstr ""
 "übermittelt — Werbung und Senderkennungen dazwischen werden ignoriert. Leer "
 "= alles wird übermittelt."
 
-#: src/gnomos-window-library.cpp:1336 src/gnomos-window-library.cpp:1376
+#: src/gnomos-window-library.cpp:1356 src/gnomos-window-library.cpp:1396
 msgid "Search"
 msgstr "Suchen"
 
-#: src/gnomos-window-library.cpp:1348
+#: src/gnomos-window-library.cpp:1368
 msgid "Category"
 msgstr "Kategorie"
 
-#: src/gnomos-window-library.cpp:1361
+#: src/gnomos-window-library.cpp:1381
 msgid "Search term"
 msgstr "Suchbegriff"
 
-#: src/gnomos-window-library.cpp:1410
+#: src/gnomos-window-library.cpp:1430
 #, c-format
 msgid "Link %s"
 msgstr "Verknüpfung: %s"
 
-#: src/gnomos-window-library.cpp:1420
+#: src/gnomos-window-library.cpp:1440
 msgid ""
 "Open the following link in a browser and finish linking there. Then come "
 "back here and click “Done”."
@@ -1138,14 +1181,150 @@ msgstr ""
 "Öffne den folgenden Link in einem Browser und schließe die Verknüpfung dort "
 "ab. Komm danach hierher zurück und klick auf \"Fertig\"."
 
-#: src/gnomos-window-library.cpp:1431
+#: src/gnomos-window-library.cpp:1451
 #, c-format
 msgid "Code: %s"
 msgstr "Code: %s"
 
-#: src/gnomos-window-library.cpp:1442 src/gnomos-window-settings.cpp:568
+#: src/gnomos-window-library.cpp:1462 src/gnomos-window-settings.cpp:568
 msgid "Done"
 msgstr "Fertig"
+
+#: src/gnomos-window-local.cpp:58
+msgid "Shared with Gnomos through the file chooser"
+msgstr "Über die Dateiauswahl für Gnomos freigegeben"
+
+#: src/gnomos-window-local.cpp:142
+#, c-format
+msgid "Reading your music folders… %u of %u files"
+msgstr "Musikordner werden gelesen … %u von %u Dateien"
+
+#: src/gnomos-window-local.cpp:143 src/gnomos-window-local.cpp:364
+msgid "Looking for music files…"
+msgstr "Musikdateien werden gesucht …"
+
+#: src/gnomos-window-local.cpp:168 src/gnomos-window-local.cpp:213
+msgid "Choose a room first to play files from this computer"
+msgstr "Erst einen Raum wählen, um Dateien von diesem Rechner abzuspielen"
+
+#: src/gnomos-window-local.cpp:172 src/gnomos-window-settings.cpp:805
+msgid "Play Local Files"
+msgstr "Lokale Dateien abspielen"
+
+#: src/gnomos-window-local.cpp:176
+msgid "Music Files"
+msgstr "Musikdateien"
+
+#: src/gnomos-window-local.cpp:218
+#, c-format
+msgid "Play “%s”?"
+msgstr "„%s“ abspielen?"
+
+#: src/gnomos-window-local.cpp:219
+#, c-format
+msgid "Play %u File?"
+msgid_plural "Play %u Files?"
+msgstr[0] "%u Datei abspielen?"
+msgstr[1] "%u Dateien abspielen?"
+
+#: src/gnomos-window-local.cpp:221
+#, c-format
+msgid "On “%s”"
+msgstr "Auf „%s“"
+
+#: src/gnomos-window-local.cpp:225 src/widgets/favorites-view.cpp:141
+#: src/widgets/library-view.cpp:456
+msgid "Add to Queue"
+msgstr "Zur Warteschlange hinzufügen"
+
+#: src/gnomos-window-local.cpp:225 src/widgets/favorites-view.cpp:150
+#: src/widgets/library-view.cpp:458
+msgid "Play Next"
+msgstr "Als nächstes abspielen"
+
+#. See SetEntries() — "play now" emits exactly what activating the row does.
+#: src/gnomos-window-local.cpp:226 src/widgets/library-view.cpp:461
+msgid "Play Now"
+msgstr "Jetzt abspielen"
+
+#: src/gnomos-window-local.cpp:283
+msgid ""
+"Music in these folders appears under “This Computer” in the sidebar. Gnomos "
+"hands the files to your speakers itself, so they play only while Gnomos is "
+"running and this computer is awake."
+msgstr ""
+"Musik aus diesen Ordnern erscheint in der Seitenleiste unter „Dieser "
+"Rechner“. Gnomos reicht die Dateien selbst an die Lautsprecher weiter, sie "
+"spielen deshalb nur, solange Gnomos läuft und der Rechner wach ist."
+
+#: src/gnomos-window-local.cpp:287
+msgid "Music Folders"
+msgstr "Musikordner"
+
+#: src/gnomos-window-local.cpp:298
+msgid "Remove Folder"
+msgstr "Ordner entfernen"
+
+#: src/gnomos-window-local.cpp:311
+msgid "Add Folder…"
+msgstr "Ordner hinzufügen …"
+
+#: src/gnomos-window-local.cpp:315
+msgid "Add Music Folder"
+msgstr "Musikordner hinzufügen"
+
+#: src/gnomos-window-local.cpp:338
+#, c-format
+msgid "“%s” is already part of your music folders"
+msgstr "„%s“ gehört schon zu deinen Musikordnern"
+
+#: src/gnomos-window-local.cpp:356
+msgid "Index"
+msgstr "Bestand"
+
+#: src/gnomos-window-local.cpp:358
+msgid "Rescan Folders"
+msgstr "Ordner neu einlesen"
+
+#: src/gnomos-window-local.cpp:363
+#, c-format
+msgid "Reading… %u of %u files"
+msgstr "Wird gelesen … %u von %u Dateien"
+
+#: src/gnomos-window-local.cpp:366
+msgid "Not read yet"
+msgstr "Noch nicht eingelesen"
+
+#: src/gnomos-window-local.cpp:374
+#, c-format
+msgid "%u track · last read %s"
+msgid_plural "%u tracks · last read %s"
+msgstr[0] "%u Titel · zuletzt gelesen %s"
+msgstr[1] "%u Titel · zuletzt gelesen %s"
+
+#: src/gnomos-window-local.cpp:384
+msgid "Rescan Now"
+msgstr "Jetzt neu einlesen"
+
+#: src/gnomos-window-local.cpp:404
+msgid "Stop Music From This Computer?"
+msgstr "Musik von diesem Rechner beenden?"
+
+#: src/gnomos-window-local.cpp:405
+msgid ""
+"The track playing now comes from this computer. It stops when Gnomos quits. "
+"Keep Gnomos running in the background to keep it playing."
+msgstr ""
+"Der laufende Titel kommt von diesem Rechner und bricht ab, wenn Gnomos "
+"beendet wird. Lass Gnomos im Hintergrund weiterlaufen, damit er weiterspielt."
+
+#: src/gnomos-window-local.cpp:407
+msgid "Quit"
+msgstr "Beenden"
+
+#: src/gnomos-window-local.cpp:408
+msgid "Keep Running"
+msgstr "Weiterlaufen lassen"
 
 #: src/gnomos-window-rooms.cpp:166
 msgid "All Rooms"
@@ -1387,7 +1566,7 @@ msgstr "Ansicht"
 msgid "Show/Hide Now Playing"
 msgstr "Wiedergabe-Ansicht ein-/ausblenden"
 
-#: src/gnomos-window-settings.cpp:803 src/widgets/queue-view.cpp:42
+#: src/gnomos-window-settings.cpp:803 src/widgets/queue-view.cpp:49
 msgid "Jump to Current Track"
 msgstr "Zur aktuellen Wiedergabe springen"
 
@@ -1395,19 +1574,19 @@ msgstr "Zur aktuellen Wiedergabe springen"
 msgid "Search Library"
 msgstr "Bibliothek durchsuchen"
 
-#: src/gnomos-window-settings.cpp:805
+#: src/gnomos-window-settings.cpp:806
 msgid "Show/Hide Sidebar"
 msgstr "Seitenleiste ein-/ausblenden"
 
-#: src/gnomos-window-settings.cpp:808 src/gnomos-window-settings.cpp:1234
+#: src/gnomos-window-settings.cpp:809 src/gnomos-window-settings.cpp:1238
 msgid "General"
 msgstr "Allgemein"
 
-#: src/gnomos-window-settings.cpp:811
+#: src/gnomos-window-settings.cpp:812
 msgid "Close Window"
 msgstr "Fenster schließen"
 
-#: src/gnomos-window-settings.cpp:845
+#: src/gnomos-window-settings.cpp:849
 msgid ""
 "This feature sends data over the internet to another service. Everything "
 "else in Gnomos stays within your Sonos household on the local network."
@@ -1415,15 +1594,15 @@ msgstr ""
 "Diese Funktion schickt Daten über das Internet an einen fremden Dienst. "
 "Alles andere in Gnomos bleibt in deinem Sonos-Haushalt im lokalen Netz."
 
-#: src/gnomos-window-settings.cpp:849
+#: src/gnomos-window-settings.cpp:853
 msgid "Window Behavior"
 msgstr "Fensterverhalten"
 
-#: src/gnomos-window-settings.cpp:852
+#: src/gnomos-window-settings.cpp:856
 msgid "Keep Running in the Background"
 msgstr "Im Hintergrund weiterlaufen"
 
-#: src/gnomos-window-settings.cpp:855
+#: src/gnomos-window-settings.cpp:859
 msgid ""
 "Closing the window no longer quits Gnomos — media keys, lock screen controls "
 "(MPRIS) and Last.fm/ListenBrainz scrobbling keep running without an open "
@@ -1434,65 +1613,65 @@ msgstr ""
 "laufen weiter, auch ohne offenes Fenster. Über „Gnomos beenden“ im Menü "
 "lässt sich Gnomos jederzeit vollständig beenden."
 
-#: src/gnomos-window-settings.cpp:872
+#: src/gnomos-window-settings.cpp:876
 msgid "Color Scheme"
 msgstr "Farbschema"
 
-#: src/gnomos-window-settings.cpp:875
+#: src/gnomos-window-settings.cpp:879
 msgid "System"
 msgstr "System"
 
-#: src/gnomos-window-settings.cpp:878
+#: src/gnomos-window-settings.cpp:882
 msgid "Light"
 msgstr "Hell"
 
-#: src/gnomos-window-settings.cpp:881
+#: src/gnomos-window-settings.cpp:885
 msgid "Dark"
 msgstr "Dunkel"
 
-#: src/gnomos-window-settings.cpp:907
+#: src/gnomos-window-settings.cpp:911
 msgid "Now Playing"
 msgstr "Wiedergabe-Ansicht"
 
-#: src/gnomos-window-settings.cpp:919
+#: src/gnomos-window-settings.cpp:923
 msgid "Colors from the Cover"
 msgstr "Farben aus dem Cover"
 
-#: src/gnomos-window-settings.cpp:919
+#: src/gnomos-window-settings.cpp:923
 msgid "Tints the player bar and the Now Playing view to match the album"
 msgstr "Färbt Player-Leiste und Wiedergabe-Ansicht passend zum Album"
 
-#: src/gnomos-window-settings.cpp:926
+#: src/gnomos-window-settings.cpp:930
 msgid "Blurred Background"
 msgstr "Unscharfer Hintergrund"
 
-#: src/gnomos-window-settings.cpp:926
+#: src/gnomos-window-settings.cpp:930
 msgid "The cover as a soft background for the Now Playing view"
 msgstr "Das Cover als weicher Hintergrund der Wiedergabe-Ansicht"
 
-#: src/gnomos-window-settings.cpp:932
+#: src/gnomos-window-settings.cpp:936
 msgid "Record Player"
 msgstr "Plattenteller"
 
-#: src/gnomos-window-settings.cpp:932
+#: src/gnomos-window-settings.cpp:936
 msgid "Shows the cover as a record that turns while music plays"
 msgstr ""
 "Zeigt das Cover als Schallplatte, die sich während der Wiedergabe dreht"
 
-#: src/gnomos-window-settings.cpp:945
+#: src/gnomos-window-settings.cpp:949
 msgid "Notify on Track Change"
 msgstr "Bei Titelwechsel benachrichtigen"
 
-#: src/gnomos-window-settings.cpp:956 src/gnomos-window-settings.cpp:1243
+#: src/gnomos-window-settings.cpp:960 src/gnomos-window-settings.cpp:1249
 #: src/widgets/now-playing-view.cpp:569
 msgid "Lyrics"
 msgstr "Songtexte"
 
-#: src/gnomos-window-settings.cpp:959
+#: src/gnomos-window-settings.cpp:963
 msgid "Load Lyrics"
 msgstr "Songtexte laden"
 
-#: src/gnomos-window-settings.cpp:962
+#: src/gnomos-window-settings.cpp:966
 msgid ""
 "Looks up the current track's lyrics from the public LRCLIB API (lrclib.net) "
 "in the Now Playing view — a real request over the internet, not a local "
@@ -1505,16 +1684,16 @@ msgstr ""
 "Album an LRCLIB übertragen. LRCLIBs Songtexte stammen aus Community-"
 "Beiträgen ohne Rechte-Garantie (siehe Link unten)."
 
-#: src/gnomos-window-settings.cpp:978 src/gnomos-window-settings.cpp:1011
-#: src/gnomos-window-settings.cpp:1144
+#: src/gnomos-window-settings.cpp:982 src/gnomos-window-settings.cpp:1015
+#: src/gnomos-window-settings.cpp:1148
 msgid "Open"
 msgstr "Öffnen"
 
-#: src/gnomos-window-settings.cpp:987 src/gnomos-window-settings.cpp:1246
+#: src/gnomos-window-settings.cpp:991 src/gnomos-window-settings.cpp:1252
 msgid "Scrobbling"
 msgstr "Scrobbling"
 
-#: src/gnomos-window-settings.cpp:990
+#: src/gnomos-window-settings.cpp:994
 msgid ""
 "Once a track has been listened to, sends artist, title and album to every "
 "service enabled here — a real transfer over the internet, not a local Sonos "
@@ -1524,86 +1703,86 @@ msgstr ""
 "jeden hier aktivierten Dienst — eine echte Übertragung über das Internet, "
 "kein lokaler Sonos-Zugriff. Radiosender werden nie übertragen."
 
-#: src/gnomos-window-settings.cpp:999
+#: src/gnomos-window-settings.cpp:1003
 msgid "ListenBrainz User Token"
 msgstr "ListenBrainz-Benutzer-Token"
 
-#: src/gnomos-window-settings.cpp:1010
+#: src/gnomos-window-settings.cpp:1014
 msgid "Empty = off. Get your token at listenbrainz.org/settings."
 msgstr "Leer = aus. Eigenes Token unter listenbrainz.org/settings."
 
-#: src/gnomos-window-settings.cpp:1023
+#: src/gnomos-window-settings.cpp:1027
 msgid "Last.fm API Key"
 msgstr "Last.fm-API-Schlüssel"
 
-#: src/gnomos-window-settings.cpp:1033
+#: src/gnomos-window-settings.cpp:1037
 msgid "Last.fm Shared Secret"
 msgstr "Last.fm-Shared-Secret"
 
-#: src/gnomos-window-settings.cpp:1046
+#: src/gnomos-window-settings.cpp:1050
 msgid "Not connected — create an account at last.fm/api/account/create"
 msgstr "Nicht verbunden — Konto unter last.fm/api/account/create anlegen"
 
-#: src/gnomos-window-settings.cpp:1047
+#: src/gnomos-window-settings.cpp:1051
 msgid "Connected"
 msgstr "Verbunden"
 
-#: src/gnomos-window-settings.cpp:1048
+#: src/gnomos-window-settings.cpp:1052
 #, c-format
 msgid "Connected as “%s”"
 msgstr "Verbunden als „%s“"
 
-#: src/gnomos-window-settings.cpp:1052
+#: src/gnomos-window-settings.cpp:1056
 msgid "Sign In"
 msgstr "Anmelden"
 
-#: src/gnomos-window-settings.cpp:1064
+#: src/gnomos-window-settings.cpp:1068
 msgid "Disconnect"
 msgstr "Trennen"
 
-#: src/gnomos-window-settings.cpp:1069
+#: src/gnomos-window-settings.cpp:1073
 msgid "Disconnected from Last.fm"
 msgstr "Last.fm getrennt"
 
-#: src/gnomos-window-settings.cpp:1079
+#: src/gnomos-window-settings.cpp:1083
 msgid "Cover Art Cache"
 msgstr "Cover-Art-Cache"
 
-#: src/gnomos-window-settings.cpp:1082
+#: src/gnomos-window-settings.cpp:1086
 msgid "Maximum Size"
 msgstr "Maximale Größe"
 
-#: src/gnomos-window-settings.cpp:1087
+#: src/gnomos-window-settings.cpp:1091
 #, c-format
 msgid "%.1f MB used"
 msgstr "%.1f MB belegt"
 
-#: src/gnomos-window-settings.cpp:1097
+#: src/gnomos-window-settings.cpp:1101
 msgid "Clear Cache Now"
 msgstr "Cache jetzt leeren"
 
-#: src/gnomos-window-settings.cpp:1111
+#: src/gnomos-window-settings.cpp:1115
 msgid "Local Share"
 msgstr "Lokale Freigabe"
 
-#: src/gnomos-window-settings.cpp:1113
+#: src/gnomos-window-settings.cpp:1117
 msgid "Tiles"
 msgstr "Kacheln"
 
-#: src/gnomos-window-settings.cpp:1118
+#: src/gnomos-window-settings.cpp:1122
 msgid "Icon Size"
 msgstr "Symbolgröße"
 
-#: src/gnomos-window-settings.cpp:1121
+#: src/gnomos-window-settings.cpp:1125
 msgid "Size of the icon inside a tile when no cover image is available"
 msgstr ""
 "Größe des Symbols innerhalb einer Kachel, wenn kein Coverbild verfügbar ist"
 
-#: src/gnomos-window-settings.cpp:1130
+#: src/gnomos-window-settings.cpp:1134
 msgid "Load Artist Images"
 msgstr "Künstlerbilder laden"
 
-#: src/gnomos-window-settings.cpp:1133
+#: src/gnomos-window-settings.cpp:1137
 msgid ""
 "Looks up a photo from the public Deezer API (api.deezer.com) for artists "
 "without a cover image — a real request over the internet, not a local Sonos "
@@ -1616,15 +1795,15 @@ msgstr ""
 "an Deezer übertragen. Es gelten Deezers eigene Nutzungsbedingungen für diese "
 "API (siehe Link unten)."
 
-#: src/gnomos-window-settings.cpp:1142
+#: src/gnomos-window-settings.cpp:1146
 msgid "Deezer API and Terms of Use"
 msgstr "Deezer-API und Nutzungsbedingungen"
 
-#: src/gnomos-window-settings.cpp:1158
+#: src/gnomos-window-settings.cpp:1162
 msgid "Rescan Library"
 msgstr "Bibliothek neu einlesen"
 
-#: src/gnomos-window-settings.cpp:1161
+#: src/gnomos-window-settings.cpp:1165
 msgid ""
 "Has Sonos rescan the connected local share — after adding new files, for "
 "example"
@@ -1632,11 +1811,11 @@ msgstr ""
 "Lässt Sonos die eingebundene lokale Freigabe neu einlesen — etwa nach dem "
 "Hinzufügen neuer Dateien"
 
-#: src/gnomos-window-settings.cpp:1168
+#: src/gnomos-window-settings.cpp:1172
 msgid "Library scan started"
 msgstr "Bibliotheks-Scan gestartet"
 
-#: src/gnomos-window-settings.cpp:1181
+#: src/gnomos-window-settings.cpp:1185
 msgid ""
 "Each character here splits several genres combined in one genre tag in the "
 "library's genre view, e.g. “;” for “Rap; Metal; Hard-Core” — several "
@@ -1646,15 +1825,15 @@ msgstr ""
 "in der Genre-Ansicht der Bibliothek auf, z. B. \";\" bei \"Rap; Metal; Hard-"
 "Core\" — mehrere Zeichen sind möglich (z. B. \";/|\")."
 
-#: src/gnomos-window-settings.cpp:1184
+#: src/gnomos-window-settings.cpp:1188
 msgid "Separators"
 msgstr "Trennzeichen"
 
-#: src/gnomos-window-settings.cpp:1194
+#: src/gnomos-window-settings.cpp:1198
 msgid "Use First Genre Only"
 msgstr "Nur erstes Genre verwenden"
 
-#: src/gnomos-window-settings.cpp:1197
+#: src/gnomos-window-settings.cpp:1201
 msgid ""
 "Shows only the genre before the first separator instead of splitting them "
 "all — useful when Sonos itself already cuts off a long combined genre tag, "
@@ -1665,11 +1844,11 @@ msgstr ""
 "Tag selbst schon abschneidet und nachfolgende Genres dadurch unvollständig "
 "ankommen (z. B. „Elec“ statt „Electronic“)"
 
-#: src/gnomos-window-settings.cpp:1209 src/gnomos-window-settings.cpp:1240
+#: src/gnomos-window-settings.cpp:1213 src/gnomos-window-settings.cpp:1246
 msgid "Radio"
 msgstr "Radio"
 
-#: src/gnomos-window-settings.cpp:1212
+#: src/gnomos-window-settings.cpp:1216
 msgid ""
 "Applies in addition to a custom pattern, which you can set per station with "
 "its gear icon under “Radio Stations”."
@@ -1677,11 +1856,11 @@ msgstr ""
 "Gilt zusätzlich zu einem eigenen Muster, das sich pro Sender über dessen "
 "Zahnrad-Symbol unter „Radiosender“ einstellen lässt."
 
-#: src/gnomos-window-settings.cpp:1215
+#: src/gnomos-window-settings.cpp:1219
 msgid "Detect Ads Automatically"
 msgstr "Werbeinhalte automatisch erkennen"
 
-#: src/gnomos-window-settings.cpp:1218
+#: src/gnomos-window-settings.cpp:1222
 msgid ""
 "Treats content with more than two consecutive spaces as ads or filler — "
 "affects notifications (MPRIS) and the history alike."
@@ -1690,54 +1869,58 @@ msgstr ""
 "Werbung/Füllinhalt — betrifft Benachrichtigungen (MPRIS) und den Verlauf "
 "gleichermaßen."
 
-#: src/gnomos-window-settings.cpp:1235
+#: src/gnomos-window-settings.cpp:1239
 msgid "window background quit notification"
 msgstr ""
 "fenster hintergrund beenden benachrichtigung window background notification"
 
-#: src/gnomos-window-settings.cpp:1236
+#: src/gnomos-window-settings.cpp:1240
 msgid "Appearance"
 msgstr "Erscheinungsbild"
 
-#: src/gnomos-window-settings.cpp:1237
+#: src/gnomos-window-settings.cpp:1241
 msgid "color scheme light dark cover colors blur record player icon size tiles"
 msgstr ""
 "farbschema hell dunkel cover farben unscharf plattenteller symbolgröße "
 "kacheln dark light"
 
-#: src/gnomos-window-settings.cpp:1238
+#: src/gnomos-window-settings.cpp:1242
 msgid "share rescan scan genres separators"
 msgstr "freigabe neu einlesen scan genres trennzeichen"
 
-#: src/gnomos-window-settings.cpp:1240
+#: src/gnomos-window-settings.cpp:1245
+msgid "local files folders music scan play"
+msgstr "lokal dateien ordner musik einlesen abspielen rechner"
+
+#: src/gnomos-window-settings.cpp:1246
 msgid "ads filter stations"
 msgstr "werbung filter sender ads stations"
 
-#: src/gnomos-window-settings.cpp:1241
+#: src/gnomos-window-settings.cpp:1247
 msgid "Storage"
 msgstr "Speicher"
 
-#: src/gnomos-window-settings.cpp:1241
+#: src/gnomos-window-settings.cpp:1247
 msgid "cache cover size clear"
 msgstr "cache cover größe leeren speicher"
 
-#: src/gnomos-window-settings.cpp:1242
+#: src/gnomos-window-settings.cpp:1248
 msgid "Online Services"
 msgstr "Online-Dienste"
 
-#: src/gnomos-window-settings.cpp:1243
+#: src/gnomos-window-settings.cpp:1249
 msgid "lrclib songtext"
 msgstr "lrclib songtext lyrics"
 
-#: src/gnomos-window-settings.cpp:1244
+#: src/gnomos-window-settings.cpp:1250
 msgid "Artist Images"
 msgstr "Künstlerbilder"
 
-#: src/gnomos-window-settings.cpp:1244
+#: src/gnomos-window-settings.cpp:1250
 msgid "deezer photo artist"
 msgstr "deezer foto künstler interpret bild"
 
-#: src/gnomos-window-settings.cpp:1247
+#: src/gnomos-window-settings.cpp:1253
 msgid "listenbrainz last.fm token api key secret sign in"
 msgstr "listenbrainz last.fm token api schlüssel secret anmelden"
 
@@ -1796,14 +1979,6 @@ msgstr "Favoriten durchsuchen…"
 msgid "No Favorites Found"
 msgstr "Keine Favoriten gefunden"
 
-#: src/widgets/favorites-view.cpp:141 src/widgets/library-view.cpp:445
-msgid "Add to Queue"
-msgstr "Zur Warteschlange hinzufügen"
-
-#: src/widgets/favorites-view.cpp:150 src/widgets/library-view.cpp:447
-msgid "Play Next"
-msgstr "Als nächstes abspielen"
-
 #: src/widgets/favorites-view.cpp:158
 msgid "Remove Favorite"
 msgstr "Favorit löschen"
@@ -1816,27 +1991,27 @@ msgstr "Verlauf leeren"
 msgid "Nothing Played Yet"
 msgstr "Noch nichts gespielt"
 
-#: src/widgets/library-view.cpp:77
+#: src/widgets/library-view.cpp:81
 msgid "Back"
 msgstr "Zurück"
 
-#: src/widgets/library-view.cpp:102
+#: src/widgets/library-view.cpp:106
 msgid "Play All"
 msgstr "Alle abspielen"
 
-#: src/widgets/library-view.cpp:109
+#: src/widgets/library-view.cpp:113
 msgid "Add All to Queue"
 msgstr "Alle zur Warteschlange hinzufügen"
 
-#: src/widgets/library-view.cpp:123
+#: src/widgets/library-view.cpp:127
 msgid "Show as Grid"
 msgstr "Als Raster anzeigen"
 
-#: src/widgets/library-view.cpp:127
+#: src/widgets/library-view.cpp:131
 msgid "Show as List"
 msgstr "Als Liste anzeigen"
 
-#: src/widgets/library-view.cpp:159
+#: src/widgets/library-view.cpp:163
 msgid "Search Whole Service"
 msgstr "Im ganzen Dienst suchen"
 
@@ -1845,15 +2020,15 @@ msgstr "Im ganzen Dienst suchen"
 #. searches the whole library/service on the server). Replaces an earlier
 #. A-Z jump index that was tried here first and reported back as not a
 #. good fit — this mirrors FavoritesView's own proven filter field instead.
-#: src/widgets/library-view.cpp:170
+#: src/widgets/library-view.cpp:174
 msgid "Filter…"
 msgstr "Filtern…"
 
-#: src/widgets/library-view.cpp:180
+#: src/widgets/library-view.cpp:184
 msgid "No Entries Found"
 msgstr "Keine Einträge gefunden"
 
-#: src/widgets/library-view.cpp:321
+#: src/widgets/library-view.cpp:332
 #, c-format
 msgid "%zu entry"
 msgid_plural "%zu entries"
@@ -1863,22 +2038,17 @@ msgstr[1] "%zu Einträge"
 #. Every possible action button exists on every row; BindListRow() shows
 #. the ones that apply to the entry and level — see SetEntries() for
 #. which flag gates which.
-#: src/widgets/library-view.cpp:431 src/widgets/player-bar.cpp:266
+#: src/widgets/library-view.cpp:442 src/widgets/player-bar.cpp:266
 msgid "Add to Favorites"
 msgstr "Zu Favoriten hinzufügen"
 
-#: src/widgets/library-view.cpp:437
+#: src/widgets/library-view.cpp:448
 msgid "Move Up"
 msgstr "Nach oben verschieben"
 
-#: src/widgets/library-view.cpp:439
+#: src/widgets/library-view.cpp:450
 msgid "Move Down"
 msgstr "Nach unten verschieben"
-
-#. See SetEntries() — "play now" emits exactly what activating the row does.
-#: src/widgets/library-view.cpp:450
-msgid "Play Now"
-msgstr "Jetzt abspielen"
 
 #: src/widgets/now-playing-view.cpp:395
 msgid "Close Now Playing"
@@ -1954,34 +2124,46 @@ msgstr "Kein Sonos-Gerät ausgewählt"
 msgid "Now playing"
 msgstr "Spielt gerade"
 
-#: src/widgets/queue-view.cpp:48
+#: src/widgets/queue-view.cpp:31
+msgid ""
+"Some tracks in this queue come from this computer. They play only while "
+"Gnomos is running and the computer is awake."
+msgstr ""
+"Einige Titel in dieser Warteschlange kommen von diesem Rechner. Sie spielen "
+"nur, solange Gnomos läuft und der Rechner wach ist."
+
+#: src/widgets/queue-view.cpp:55
 msgid "Clear Queue"
 msgstr "Warteschlange leeren"
 
-#: src/widgets/queue-view.cpp:54
+#: src/widgets/queue-view.cpp:61
 msgid "Select Multiple"
 msgstr "Mehrere auswählen"
 
-#: src/widgets/queue-view.cpp:60
+#: src/widgets/queue-view.cpp:67
 msgid "Remove Selected"
 msgstr "Ausgewählte entfernen"
 
-#: src/widgets/queue-view.cpp:78
+#: src/widgets/queue-view.cpp:85
 msgid "Queue Is Empty"
 msgstr "Warteschlange ist leer"
 
-#: src/widgets/queue-view.cpp:102
+#: src/widgets/queue-view.cpp:109
 msgid "Empty"
 msgstr "Leer"
 
-#: src/widgets/queue-view.cpp:103
+#: src/widgets/queue-view.cpp:110
 #, c-format
 msgid "%zu track"
 msgid_plural "%zu tracks"
 msgstr[0] "%zu Titel"
 msgstr[1] "%zu Titel"
 
-#: src/widgets/queue-view.cpp:164
+#: src/widgets/queue-view.cpp:175
+msgid "From this computer"
+msgstr "Von diesem Rechner"
+
+#: src/widgets/queue-view.cpp:183
 msgid "Remove from Queue"
 msgstr "Aus Warteschlange entfernen"
 

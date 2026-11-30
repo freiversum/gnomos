@@ -1,7 +1,7 @@
 project(
   'gnomos',
   ['c', 'cpp'],
-  version: '0.28.5',
+  version: '0.29.0',
   license: 'GPL-3.0-or-later',
   default_options: [
     'cpp_std=c++17',
@@ -56,6 +56,11 @@ soup_dep = dependency('libsoup-3.0')
 # WebP file means calling libwebp's own encoder directly rather than going
 # through GdkPixbuf::save().
 webp_dep = dependency('libwebp')
+# Tags and cover art of music files on this computer (LocalLibrary). Part
+# of the GNOME runtime since at least 49, so the Flatpak needs no module of
+# its own; TagLib 2 for complexProperties("PICTURE"), one call for embedded
+# art in every format instead of one code path per tag type.
+taglib_dep = dependency('taglib', version: '>= 2.0')
 
 subdir('data')
 subdir('src')

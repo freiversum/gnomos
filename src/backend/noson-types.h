@@ -131,6 +131,9 @@ struct NowPlaying
   // stream_uri's own comment. Lets MprisService look up this station's
   // per-station MPRIS settings without needing to reach back into
   // NosonBackend's own internal RadioStreamMatchKey() hashing scheme.
+  // The current track is served by Gnomos from this computer (see
+  // IsThisComputerUri()) and stops if Gnomos quits.
+  bool from_this_computer = false;
   std::string stream_uri;
 };
 
@@ -207,6 +210,9 @@ struct QueueItem
   std::string album;
   std::string art_uri;  // resolved to an absolute http(s) URL, or empty — like NowPlaying::art_uri
   unsigned index = 0;   // 0-based position in the queue
+  // Served by Gnomos itself from a file on this computer (see
+  // IsThisComputerUri()) — plays only while Gnomos runs.
+  bool from_this_computer = false;
 };
 
 struct FavoriteItem
@@ -255,6 +261,47 @@ inline constexpr const char* kLinkServiceSentinel = "gnomos:link-service";
 // prefix to push a matching breadcrumb after a successful service link
 // (see ShowServiceLinkDialog()).
 inline constexpr const char* kServiceRootPrefix = "smapi:";
+
+// Object ids of the "This Computer" library (music files on this machine,
+// served to the speakers by LocalMusicServer). Browsed like every other
+// library level through NosonBackend::BrowseLibraryAsync().
+inline constexpr const char* kLocalPrefix = "local:";
+inline constexpr const char* kLocalArtists = "local:artists";
+inline constexpr const char* kLocalAlbums = "local:albums";
+inline constexpr const char* kLocalTracks = "local:tracks";
+inline constexpr const char* kLocalFolders = "local:folders";
+
+inline bool IsLocalObjectId(const std::string& object_id)
+{
+  return object_id.compare(0, 6, kLocalPrefix) == 0;
+}
+
+// Path part of every track URL LocalMusicServer hands out. A stream or
+// queue entry whose URI contains it comes from this computer and only
+// plays while Gnomos is running here.
+inline constexpr const char* kThisComputerTrackPath = "/gnomos/track/";
+
+inline bool IsThisComputerUri(const std::string& uri)
+{
+  return uri.find(kThisComputerTrackPath) != std::string::npos;
+}
+
+// What NosonBackend::PlayLocalFilesAsync() does with the files.
+enum class LocalPlayMode
+{
+  Now,    // append to the queue and start playing the first one
+  Next,   // insert right after the current track
+  Queue,  // append without interrupting playback
+};
+
+struct LocalMusicStatus
+{
+  bool scanning = false;
+  unsigned done = 0;
+  unsigned total = 0;
+  unsigned track_count = 0;
+  int64_t finished_at = 0;  // unix time of the last finished scan, 0 = never
+};
 
 // A service from System::GetAvailableServices() that could be linked (i.e.
 // its policy is AppLink or DeviceLink — Anonymous ones don't need linking,

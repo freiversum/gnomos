@@ -15,6 +15,7 @@ Build-Depends: debhelper-compat (= 13),
  libjson-glib-dev,
  libsoup-3.0-dev,
  libwebp-dev,
+ libtag-dev (>= 2.0),
  libssl-dev,
  zlib1g-dev
 Standards-Version: 4.7.0

@@ -1,0 +1,5 @@
+# Not needed on tinytin: local build folders and old Flatpak output.
+- /build/
+- /build-flatpak/
+- /build-aux/flatpak/.flatpak-build/
+- /build-aux/flatpak/.flatpak-repo/

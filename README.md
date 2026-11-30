@@ -51,7 +51,7 @@ The room picker shows what plays where. Drag a room onto another to group them, 
 
 ### Your whole music collection
 
-Browse the music share on your network, your Sonos favorites and playlists, internet radio and the services you linked to Sonos, such as Spotify. Even large libraries open instantly as a cover grid.
+Browse the music share on your network, your Sonos favorites and playlists, internet radio and the services you linked to Sonos, such as Spotify. Music files on your computer play on the speakers too, no share needed. Even large libraries open instantly as a cover grid.
 
 </td>
 </tr>
@@ -115,6 +115,10 @@ Reorder or remove tracks in the queue, or save it as a Sonos playlist.
 ### Favorites, alarms and history
 
 Favorites with search, alarms you can create, edit and duplicate, and a play history that Gnomos keeps locally because Sonos doesn't.
+
+### Music from this computer
+
+Gnomos reads the music folders on your computer and lists them under *This Computer* by artist, album, track and folder. Gnomos serves the files to the speakers itself, so they play while Gnomos is running. Drop files onto the window or open them with Ctrl+O to play them right away.
 
 ### Internet radio
 

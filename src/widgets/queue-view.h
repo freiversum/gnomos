@@ -63,6 +63,7 @@ public:
   sigc::signal<void(unsigned, unsigned)>& signal_reorder_requested() { return signal_reorder_requested_; }
 
 private:
+  GtkWidget* local_banner_ = nullptr;  // AdwBanner, see the constructor
   // Shows/hides select_checks_ and remove_selected_button_ — off by
   // default, so a plain single-item removal (the existing per-row trash
   // button, untouched) still needs no extra click for the common case.

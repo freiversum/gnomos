@@ -21,8 +21,13 @@
 #include "noson-types.h"
 #include "task-queue.h"
 
+#include <thread>
+
 namespace gnomos
 {
+
+struct LocalTrack;
+class LocalLibrary;
 
 // GTK-safe wrapper around libnoson's System/Player.
 //
@@ -335,6 +340,31 @@ public:
   // replaces the queue outright and starts playing from the first item.
   void AddAllLibraryItemsToQueue();
   void PlayAllLibraryItemsAsync();
+
+  // --- This Computer: music files on this machine ---
+  // The speakers can't read files from here, so Gnomos serves them itself
+  // (LocalMusicServer, on libnoson's event listener port) and queues them
+  // as http:// URLs. Browsing goes through BrowseLibraryAsync() with the
+  // kLocal* object ids; playing, queueing and "play all" through the same
+  // methods as the Sonos library, which expand an album, artist or folder
+  // into its tracks first (a speaker can't browse into a container on
+  // this computer the way it does into its own library).
+  //
+  // Folders are persisted by GnomosWindow; setting them doesn't rescan.
+  void SetLocalMusicFolders(const std::vector<std::string>& folders);
+  std::vector<std::string> GetLocalMusicFolders() const;
+  // Background scan on a thread of its own (not tasks_, a first scan of a
+  // large collection takes minutes and must not hold up the speakers).
+  // A call while a scan runs queues exactly one more.
+  void RescanLocalMusicAsync();
+  LocalMusicStatus GetLocalMusicStatus() const;
+  // Sidebar/root entries for "This Computer" — empty without folders.
+  std::vector<LibraryEntry> GetLocalRootEntries() const;
+  // Files from the file dialog or dropped onto the window. They need not
+  // be in a configured folder; they stay playable for this session.
+  void PlayLocalFilesAsync(std::vector<std::string> paths, LocalPlayMode mode);
+  // Fires on the main thread while a scan makes progress and when it ends.
+  sigc::signal<void()>& signal_local_music_changed() { return signal_local_music_changed_; }
   // Backs GnomosWindow's M3U/PLS playlist import: fetches the full local
   // "A:TRACKS" listing once, entirely independent of the normal
   // library-browsing state (library_entries_/signal_library_changed()) —
@@ -667,6 +697,21 @@ private:
   NSROOT::PlayerPtr SnapshotPlayer() const;
   NSROOT::ZonePtr SnapshotZone() const;
 
+  // This Computer, worker-thread helpers (see SetLocalMusicFolders()).
+  void BrowseLocalLocked(const std::string& object_id);
+  void SearchLocalMusicLocked(const std::string& term);
+  // A library_raw_ entry as the speaker needs it: unchanged for Sonos
+  // content, a local container expanded into its tracks, a local track
+  // turned into an http:// stream item. Empty if nothing is playable.
+  std::vector<NSROOT::DigitalItemPtr> ExpandForQueue(const NSROOT::DigitalItemPtr& item,
+                                                     const NSROOT::PlayerPtr& player) const;
+  NSROOT::DigitalItemPtr MakeLocalStreamItem(const LocalTrack& track, const NSROOT::PlayerPtr& player) const;
+  // Queue the expanded items with the given semantics. Returns false (and
+  // reports the error) if nothing could be queued.
+  bool QueueLocalItems(const std::vector<NSROOT::DigitalItemPtr>& items, LocalPlayMode mode,
+                       const NSROOT::PlayerPtr& player);
+  void LocalScanThreadMain();
+
   // Runs on the TaskQueue worker thread; only called from within
   // BrowseLibraryAsync()'s own worker-thread task.
   void BrowseActiveServiceLocked(const std::string& id);
@@ -732,6 +777,7 @@ private:
   Glib::Dispatcher room_now_playing_dispatcher_;
   Glib::Dispatcher group_volumes_dispatcher_;
   Glib::Dispatcher tracks_for_matching_dispatcher_;
+  Glib::Dispatcher local_music_dispatcher_;
   // Written on tasks_'s own worker thread (TaskQueue's on_busy_changed
   // callback, passed in the constructor), read on the main thread once
   // busy_dispatcher_ wakes it up — the same "atomic handoff variable
@@ -758,6 +804,7 @@ private:
   sigc::signal<void(std::string)> signal_error_;
   sigc::signal<void()> signal_position_changed_;
   sigc::signal<void()> signal_library_index_status_changed_;
+  sigc::signal<void()> signal_local_music_changed_;
   sigc::signal<void()> signal_room_now_playing_changed_;
   sigc::signal<void()> signal_group_volumes_changed_;
   sigc::signal<void()> signal_tracks_for_matching_ready_;
@@ -909,6 +956,17 @@ private:
   bool last_discovery_ok_ = false;
   std::string pending_error_;
   NSROOT::ZonePtr current_zone_;
+
+  // Shared with LocalMusicServer, which answers on libnoson's listener
+  // threads; LocalLibrary locks internally. Declared before system_, so it
+  // outlives the listener that serves from it.
+  std::shared_ptr<LocalLibrary> local_library_;
+  // The scan thread (see RescanLocalMusicAsync()). Joined in the
+  // destructor's body, before any member goes away.
+  std::thread local_scan_thread_;
+  std::atomic<bool> local_scan_running_{false};
+  std::atomic<bool> local_scan_again_{false};
+  std::atomic<bool> local_scan_cancel_{false};
 
   std::unique_ptr<NSROOT::System> system_;
   NSROOT::PlayerPtr player_;

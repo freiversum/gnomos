@@ -66,6 +66,10 @@ LibraryView::LibraryView() : Gtk::Box(Gtk::Orientation::VERTICAL, 0)
   set_vexpand(true);
   set_hexpand(true);
 
+  // Progress of reading the music folders on this computer (SetBanner()).
+  banner_ = adw_banner_new("");
+  append(*Glib::wrap(banner_));
+
   auto* header = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::HORIZONTAL, 6);
   header->set_margin_top(6);
   header->set_margin_bottom(6);
@@ -287,6 +291,13 @@ void LibraryView::SetEntries(const std::vector<LibraryEntry>& entries, bool grid
   updating_view_mode_toggle_ = false;
 
   ApplyFilter();
+}
+
+void LibraryView::SetBanner(const std::string& text)
+{
+  if (!text.empty())
+    adw_banner_set_title(ADW_BANNER(banner_), text.c_str());
+  adw_banner_set_revealed(ADW_BANNER(banner_), !text.empty());
 }
 
 void LibraryView::ShowLoading()

@@ -1,3 +1,9 @@
+gnomos (0.29.0) unstable; urgency=medium
+
+  * New upstream release: play music files from this computer.
+
+ -- Christoph Langner <mail@christoph-langner.de>  Mon, 30 Nov 2026 12:00:00 +0100
+
 gnomos (0.28.5) unstable; urgency=medium
 
   * Debian package of Gnomos 0.28.5.

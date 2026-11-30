@@ -802,6 +802,7 @@ void GnomosWindow::ShowShortcutsDialog()
   adw_shortcuts_section_add(navigation, adw_shortcuts_item_new(_("Show/Hide Now Playing"), "<Control>i"));
   adw_shortcuts_section_add(navigation, adw_shortcuts_item_new(_("Jump to Current Track"), "<Control>j"));
   adw_shortcuts_section_add(navigation, adw_shortcuts_item_new(_("Search Library"), "<Control>f"));
+  adw_shortcuts_section_add(navigation, adw_shortcuts_item_new(_("Play Local Files"), "<Control>o"));
   adw_shortcuts_section_add(navigation, adw_shortcuts_item_new(_("Show/Hide Sidebar"), "F9"));
   adw_shortcuts_dialog_add(ADW_SHORTCUTS_DIALOG(dialog), navigation);
 
@@ -824,7 +825,10 @@ void GnomosWindow::ShowSettingsDialog()
   open_settings_dialog_ = dialog;
   dialog->on_closed = [this, dialog] {
     if (open_settings_dialog_ == dialog)
+    {
       open_settings_dialog_ = nullptr;
+      local_settings_status_connection_.disconnect();
+    }
   };
   dialog->on_category_changed = [this](const std::string& id) { settings_category_ = id; };
 
@@ -1237,6 +1241,8 @@ void GnomosWindow::ShowSettingsDialog()
                       _("color scheme light dark cover colors blur record player icon size tiles"), look_page);
   dialog->AddCategory("library", _("Library"), "folder-music-symbolic", _("share rescan scan genres separators"),
                       library_page);
+  dialog->AddCategory("this-computer", _("This Computer"), "computer-symbolic",
+                      _("local files folders music scan play"), BuildLocalMusicSettingsPage());
   dialog->AddCategory("radio", _("Radio"), "network-wireless-symbolic", _("ads filter stations"), radio_page);
   dialog->AddCategory("storage", _("Storage"), "drive-harddisk-symbolic", _("cache cover size clear"), storage_page);
   dialog->AddSection(_("Online Services"));

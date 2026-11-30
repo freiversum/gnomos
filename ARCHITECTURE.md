@@ -2345,3 +2345,57 @@ the 1 s tick) disagrees in the same way; a key with a correction is
 re-checked on every reply, and once a reply agrees with the event again,
 `verified_track_` is cleared and `RefreshNowPlayingLocked()` restores the
 event's metadata.
+
+### This Computer: music files on this machine
+
+Sonos speakers can't read files from the computer Gnomos runs on, so Gnomos
+serves them itself and queues them as `http://` URLs, the way noson-app does.
+
+- `src/backend/local-library.{h,cpp}` (no GTK, no network): walks the
+  configured folders, reads tags and embedded covers with TagLib 2
+  (`FileRef::complexProperties("PICTURE")`, one call for every tag type)
+  and keeps an index in `~/.local/share/gnomos/local-library.tsv`. A rescan
+  only re-reads files whose size or mtime changed. Albums are keyed by
+  album artist + album, or by folder + album when there's no album-artist
+  tag, so a compilation stays one album and two "Greatest Hits" folders
+  don't merge. Formats: what every Sonos generation plays natively (FLAC,
+  MP3, Ogg Vorbis, AAC/ALAC, WAV, AIFF); `.ogg` files with Opus or FLAC
+  inside are skipped.
+- `src/backend/local-music-server.{h,cpp}`: a `RequestBroker` on libnoson's
+  event listener (port 1400, the same one GENA events arrive on, so a
+  speaker that sends events can fetch tracks too). URLs carry a random
+  128-bit token per track (`/gnomos/track/<token>.<ext>`,
+  `/gnomos/art/<token>`), stored in the index so a queue survives a
+  restart. libnoson's own `FileStreamer` takes `?path=/any/file` and serves
+  every audio file it can open to anyone on the LAN; it is compiled in but
+  deliberately never registered. Replies carry `Content-Length` and
+  answer single `Range` requests with 206, which is what Sonos seeks with.
+- `NosonBackend`: the `local:` object ids (`kLocal*` in `noson-types.h`)
+  go through `BrowseLibraryAsync()`/`SearchLocalLibraryAsync()` like any
+  library level. `library_raw_` holds placeholders for them;
+  `ExpandForQueue()` turns a track into a stream item (DIDL like
+  `Player::MakeFileStreamItem()`, base URL from
+  `Player::GetControllerUri()`, i.e. the address the speaker reaches us
+  at) and an album/artist/folder into its tracks, because a speaker can't
+  browse into a container on this computer. Play Now appends with
+  `AddMultipleURIsToQueue()` (16 per request) and seeks there instead of
+  inserting track by track. The scan runs on its own thread, not
+  `tasks_`, so a first scan of a large collection never holds up the
+  speakers; the destructor joins it before anything else goes away.
+- Window (`gnomos-window-local.cpp`): sidebar section, preferences page,
+  Ctrl+O, a `GdkFileList` drop target on the window, the queue banner, and
+  the question before quitting cuts off a track this computer is serving
+  (`NowPlaying::from_this_computer`, from `CurrentTrackURI`;
+  `NowPlaying::stream_uri` is only set for radio). Favorites and Sonos
+  playlists are not offered on these levels: Sonos would store a URL that
+  only works while Gnomos runs here.
+
+Tested live against the Arbeitszimmer speaker (2026-11-30): play, seek,
+next, add a whole folder (14 tracks), covers from ID3, search, quit
+warning. Unknown tokens get 404, the libnoson `?path=` form 400. Also
+checked: the Ctrl+O and folder dialogs through the file chooser portal,
+adding and removing a folder (rescan follows), the drop dialog from
+Nautilus, and a Flatpak build on tinytin (TagLib from the GNOME 51
+runtime). Played through as well: a library file via Ctrl+O (Play Now)
+and a file from outside the folders dropped from Nautilus (Play Next,
+then skipped to). Not yet run: the Flatpak itself against a speaker.

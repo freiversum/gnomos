@@ -4,6 +4,7 @@ src/global-shortcuts-service.cpp
 src/gnomos-window.cpp
 src/gnomos-window-history.cpp
 src/gnomos-window-library.cpp
+src/gnomos-window-local.cpp
 src/gnomos-window-rooms.cpp
 src/gnomos-window-settings.cpp
 src/mini-player-window.cpp

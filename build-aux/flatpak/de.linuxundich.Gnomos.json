@@ -12,6 +12,7 @@
         "--socket=fallback-x11",
         "--device=dri",
         "--share=network",
+        "--filesystem=xdg-music:ro",
         "--own-name=org.mpris.MediaPlayer2.gnomos",
         "--own-name=de.linuxundich.Gnomos.Zone"
     ],

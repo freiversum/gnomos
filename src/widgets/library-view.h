@@ -125,6 +125,8 @@ public:
   // level and its (network) browse result arriving. The old count and
   // view-mode toggle used to stay visible over an empty list meanwhile.
   void ShowLoading();
+  // A one-line notice above the header, e.g. scan progress; empty hides it.
+  void SetBanner(const std::string& text);
 
   sigc::signal<void(unsigned)>& signal_entry_activated() { return signal_entry_activated_; }
   sigc::signal<void()>& signal_back_requested() { return signal_back_requested_; }
@@ -190,6 +192,7 @@ public:
   sigc::signal<void(bool)>& signal_view_mode_toggled() { return signal_view_mode_toggled_; }
 
 private:
+  GtkWidget* banner_ = nullptr;  // AdwBanner
   // Re-renders from all_entries_/the flags SetEntries() last stored,
   // showing only entries whose title/subtitle contains filter_entry_'s
   // current text (case-insensitive substring, empty text = everything) —

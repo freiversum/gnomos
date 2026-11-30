@@ -90,6 +90,9 @@ void GnomosWindow::RebuildLibraryNavEntries()
     adw_sidebar_remove(ADW_SIDEBAR(nav_sidebar_), library_nav_section_);
   if (adw_sidebar_section_get_sidebar(services_nav_section_))
     adw_sidebar_remove(ADW_SIDEBAR(nav_sidebar_), services_nav_section_);
+  adw_sidebar_section_remove_all(local_nav_section_);
+  if (adw_sidebar_section_get_sidebar(local_nav_section_))
+    adw_sidebar_remove(ADW_SIDEBAR(nav_sidebar_), local_nav_section_);
 
   // Splits the flat root-category list into two labeled groups: "Bibliothek"
   // (the locally-indexed-share namespace, object_id prefix "A:" — see
@@ -124,7 +127,9 @@ void GnomosWindow::RebuildLibraryNavEntries()
     }
 
     std::string object_id = entry.object_id;
-    std::string title = entry.title;
+    // "Albums" alone would read like the Sonos library's own albums.
+    std::string title = IsLocalObjectId(entry.object_id) ? Format(_("%s · This Computer"), entry.title.c_str())
+                                                        : entry.title;
     SetSidebarItemAction(item, [this, object_id, title] {
       // Jump straight to this category, discarding any deeper browse
       // position — matches what clicking it from the actual library root
@@ -160,6 +165,15 @@ void GnomosWindow::RebuildLibraryNavEntries()
       if (entry.object_id.compare(0, 2, "A:") == 0)
         append_entry(library_nav_section_, entry);
     adw_sidebar_append(ADW_SIDEBAR(nav_sidebar_), library_nav_section_);
+  }
+  // "This Computer" sits between the Sonos library and the services: it's
+  // the user's own music like the former, but nothing Sonos knows about.
+  std::vector<LibraryEntry> local_entries = backend_->GetLocalRootEntries();
+  if (!local_entries.empty())
+  {
+    for (const LibraryEntry& entry : local_entries)
+      append_entry(local_nav_section_, entry);
+    adw_sidebar_append(ADW_SIDEBAR(nav_sidebar_), local_nav_section_);
   }
   if (has_services)
   {
@@ -223,13 +237,19 @@ void GnomosWindow::OnLibraryChanged()
   // show_queue_all_action's/show_queue_actions's own comments in
   // library-view.h (a per-row "play now" button takes the place of the
   // latter two there instead).
-  library_view_.SetEntries(current_library_entries_, grid_available, prefer_grid_view_, below_root,
-                            current_object_id == "SQ:" || is_radio_level, below_root && !is_radio_level,
+  // This Computer: no Sonos favorites or playlists. Sonos would store a
+  // URL that only works while Gnomos runs here, and an album or folder
+  // can't be stored at all.
+  bool is_local_level = IsLocalObjectId(current_object_id);
+  library_view_.SetEntries(current_library_entries_, grid_available, prefer_grid_view_, below_root && !is_local_level,
+                            current_object_id == "SQ:" || is_radio_level,
+                            below_root && !is_radio_level && !is_local_level,
                             viewing_one_playlist, !is_radio_level, !is_radio_level, !is_radio_level,
                             load_artist_images_, is_radio_level);
   library_view_.SetLevelTitle(library_stack_.back().second);
   library_view_.SetBackVisible(library_stack_.size() > 1);
   library_view_.SetAddVisible(current_object_id == "R:0/0");
+  UpdateLocalMusicBanner();
 
   // Root level specifically — see library_root_entries_'s own comment for
   // why this can't just reuse current_library_entries_ unconditionally

@@ -10,7 +10,32 @@ work, patch versions (0.x.y) are smaller additions and fixes on top of it.
 
 ## [Unreleased]
 
+## [0.29.0] - 2026-11-30
+
 ### Added
+- Play music files from this computer on the speakers. The new sidebar
+  section *This Computer* lists the music folders (the XDG music folder by
+  default, more under *Preferences → This Computer*) by artist, album,
+  track and folder, with covers from the tags or a `cover.jpg` next to the
+  files, filter and search. Play, Play Next, Add to Queue and Play All
+  work as in the Sonos library. *Play Local Files…* (Ctrl+O) and dropping
+  files onto the window play single files from anywhere (without a room
+  selected, Gnomos says so instead of doing nothing). Supported:
+  FLAC, MP3, Ogg Vorbis, AAC/ALAC (M4A), WAV and AIFF, without
+  transcoding. Gnomos reads tags with TagLib and keeps an index in
+  `~/.local/share/gnomos/local-library.tsv`, so later starts only re-read
+  changed files. Suggested by a reader who asked for exactly this.
+- Gnomos serves these files over HTTP on the port it already uses for
+  Sonos events. Every track gets a random token; the server only answers
+  for tokens of files in the chosen folders or files opened explicitly,
+  never for a path in the URL. libnoson's own `FileStreamer`, which serves
+  any audio file by path, stays unregistered.
+- The queue marks tracks from this computer and says in a banner that
+  they play only while Gnomos runs. Quitting while such a track plays asks
+  first and offers to keep Gnomos running in the background.
+- Flatpak: read-only access to the XDG music folder
+  (`--filesystem=xdg-music:ro`); other folders come in through the file
+  chooser portal.
 - Debian packaging (`debian/`, `build-aux/deb/build.sh`): builds `gnomos` and
   `gnome-shell-extension-gnomos-volume` for Debian testing in a Podman
   container. Debian 13 is not supported, it ships libadwaita 1.7 and Gnomos

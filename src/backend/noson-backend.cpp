@@ -29,6 +29,8 @@
 #include <smaccount.h>
 #include <sonostypes.h>
 
+#include "local-library.h"
+#include "local-music-server.h"
 #include "widgets/http-fetch.h"
 
 namespace gnomos
@@ -36,6 +38,11 @@ namespace gnomos
 
 namespace
 {
+
+std::string LocalIndexPath()
+{
+  return Glib::build_filename(Glib::get_user_data_dir(), "gnomos", "local-library.tsv");
+}
 
 TransportState ParseTransportState(const std::string& s)
 {
@@ -279,6 +286,7 @@ NosonBackend::NosonBackend()
   room_now_playing_dispatcher_.connect([this] { signal_room_now_playing_changed_.emit(); });
   group_volumes_dispatcher_.connect([this] { signal_group_volumes_changed_.emit(); });
   tracks_for_matching_dispatcher_.connect([this] { signal_tracks_for_matching_ready_.emit(); });
+  local_music_dispatcher_.connect([this] { signal_local_music_changed_.emit(); });
   sleep_timer_dispatcher_.connect([this] { signal_sleep_timer_changed_.emit(); });
   sound_settings_dispatcher_.connect([this] { signal_sound_settings_changed_.emit(); });
   service_link_ready_dispatcher_.connect([this] {
@@ -300,6 +308,13 @@ NosonBackend::NosonBackend()
   // thread (noson/src/sonossystem.cpp), independent of Discover().
   system_ = std::make_unique<NSROOT::System>(this, &NosonBackend::OnSystemEvent);
 
+  // Music files on this computer, served on that same listener (see
+  // LocalMusicServer). The index from the last run is read right away so
+  // "This Computer" is browsable before the first rescan finishes.
+  local_library_ = std::make_shared<LocalLibrary>(LocalIndexPath());
+  local_library_->Load();
+  system_->RegisterRequestBroker(NSROOT::RequestBrokerPtr(new LocalMusicServer(local_library_)));
+
   // AddServiceOAuth() only registers an account for the current process —
   // reload whatever was linked in a previous run so GetEnabledServices()
   // (and hence the library root categories) already includes it.
@@ -314,6 +329,13 @@ NosonBackend::~NosonBackend()
   // below, for the same "before any dependent teardown" reasoning as the
   // sleep-signal unsubscribe just after it.
   *alive_ = false;
+
+  // The scan thread touches local_library_ and local_music_dispatcher_;
+  // stop it before either can go away.
+  local_scan_cancel_ = true;
+  local_scan_again_ = false;
+  if (local_scan_thread_.joinable())
+    local_scan_thread_.join();
 
   // Explicitly unsubscribed here, before any member starts being
   // destroyed (including tasks_/system_ below) — OnPrepareForSleep()
@@ -1217,6 +1239,22 @@ void NosonBackend::AddLibraryItemToFavorites(unsigned index)
       art_uri = index < library_entries_.size() ? library_entries_[index].art_uri : std::string();
     }
 
+    if (item && IsLocalObjectId(item->GetObjectID()))
+    {
+      // A Sonos favorite stores one URL; an album or folder from this
+      // computer is a list of them, which Sonos has no way to keep.
+      auto player = SnapshotPlayer();
+      if (!player || item->IsContainer())
+      {
+        std::lock_guard<std::mutex> lock(state_mutex_);
+        pending_error_ = _("Only single tracks from this computer can be saved as a favorite.");
+        error_dispatcher_.emit();
+        return;
+      }
+      std::vector<NSROOT::DigitalItemPtr> expanded = ExpandForQueue(item, player);
+      item = expanded.empty() ? NSROOT::DigitalItemPtr() : expanded.front();
+    }
+
     if (!item || !system_->AddURIToFavorites(item, "", art_uri))
     {
       std::lock_guard<std::mutex> lock(state_mutex_);
@@ -1626,6 +1664,7 @@ void NosonBackend::RefreshQueueAsync()
       qi.artist = item->GetValue("dc:creator");
       qi.album = item->GetValue("upnp:album");
       qi.art_uri = ResolveArtUri(item->GetValue("upnp:albumArtURI"));
+      qi.from_this_computer = IsThisComputerUri(item->GetValue("res"));
       qi.index = idx++;
       items.push_back(std::move(qi));
     }
@@ -2315,6 +2354,19 @@ void NosonBackend::BrowseLibraryAsync(const std::string& object_id)
   }
 
   tasks_.Push([this, object_id] {
+    if (IsLocalObjectId(object_id))
+    {
+      // Same reset as for a Sonos library id below: a service visited
+      // earlier must not stay active.
+      active_smapi_.reset();
+      active_service_.reset();
+      {
+        std::lock_guard<std::mutex> lock(state_mutex_);
+        active_service_search_categories_.clear();
+      }
+      BrowseLocalLocked(object_id);
+      return;
+    }
     if (object_id.compare(0, strlen(kServiceRootPrefix), kServiceRootPrefix) == 0)
     {
       const std::string service_id = object_id.substr(strlen(kServiceRootPrefix));
@@ -2630,6 +2682,11 @@ bool ContainsCaseInsensitive(const std::string& haystack, const std::string& nee
 void NosonBackend::SearchLocalLibraryAsync(const std::string& object_id, const std::string& term)
 {
   tasks_.Push([this, object_id, term] {
+    if (IsLocalObjectId(object_id))
+    {
+      SearchLocalMusicLocked(term);
+      return;
+    }
     NSROOT::ContentDirectory libraryDirectory(system_->GetHost(), system_->GetPort());
     // Not calling browser.Browse(0, 500) again here — same false-failure-
     // on-empty issue documented in RefreshQueueAsync() (browsing an
@@ -2972,7 +3029,13 @@ void NosonBackend::PlayLibraryItem(unsigned index)
       return;
 
     bool ok = false;
-    if (NSROOT::System::CanQueueItem(item))
+    if (item && IsLocalObjectId(item->GetObjectID()))
+    {
+      ok = QueueLocalItems(ExpandForQueue(item, player), LocalPlayMode::Now, player);
+      if (ok)
+        RefreshQueueAsync();
+    }
+    else if (NSROOT::System::CanQueueItem(item))
     {
       if (player->PlayQueue(false))
       {
@@ -3009,8 +3072,10 @@ void NosonBackend::AddLibraryItemToQueue(unsigned index)
     if (!player)
       return;
 
-    bool queueable = NSROOT::System::CanQueueItem(item);
-    bool ok = queueable && player->AddURIToQueue(item, 0) > 0;
+    bool local = item && IsLocalObjectId(item->GetObjectID());
+    bool queueable = local || NSROOT::System::CanQueueItem(item);
+    bool ok = local ? QueueLocalItems(ExpandForQueue(item, player), LocalPlayMode::Queue, player)
+                    : queueable && player->AddURIToQueue(item, 0) > 0;
 
     if (!ok)
     {
@@ -3038,9 +3103,11 @@ void NosonBackend::PlayLibraryItemNext(unsigned index)
     if (!player)
       return;
 
-    bool queueable = NSROOT::System::CanQueueItem(item);
+    bool local = item && IsLocalObjectId(item->GetObjectID());
+    bool queueable = local || NSROOT::System::CanQueueItem(item);
     unsigned insert_pos = player->GetTransportProperty().CurrentTrack + 1;
-    bool ok = queueable && player->AddURIToQueue(item, insert_pos) > 0;
+    bool ok = local ? QueueLocalItems(ExpandForQueue(item, player), LocalPlayMode::Next, player)
+                    : queueable && player->AddURIToQueue(item, insert_pos) > 0;
 
     if (!ok)
     {
@@ -3135,12 +3202,22 @@ void NosonBackend::AddAllLibraryItemsToQueue()
       return;
 
     // See AddAllFavoritesToQueue()'s identical comment — batches
-    // internally, one call instead of N round trips.
+    // internally, one call instead of N round trips. A level from This
+    // Computer is expanded into its tracks first.
     std::vector<NSROOT::DigitalItemPtr> queueable;
     queueable.reserve(items.size());
     for (const NSROOT::DigitalItemPtr& item : items)
-      if (NSROOT::System::CanQueueItem(item))
+    {
+      if (item && IsLocalObjectId(item->GetObjectID()))
+      {
+        std::vector<NSROOT::DigitalItemPtr> expanded = ExpandForQueue(item, player);
+        queueable.insert(queueable.end(), expanded.begin(), expanded.end());
+      }
+      else if (NSROOT::System::CanQueueItem(item))
+      {
         queueable.push_back(item);
+      }
+    }
 
     if (queueable.empty() || player->AddMultipleURIsToQueue(queueable) == 0)
     {
@@ -3179,10 +3256,25 @@ void NosonBackend::PlayAllLibraryItemsAsync()
     }
 
     unsigned added = 0;
-    for (const NSROOT::DigitalItemPtr& item : items)
+    if (!items.empty() && items.front() && IsLocalObjectId(items.front()->GetObjectID()))
     {
-      if (NSROOT::System::CanQueueItem(item) && player->AddURIToQueue(item, 0) > 0)
-        ++added;
+      // This Computer: expanded into tracks and sent 16 per request.
+      std::vector<NSROOT::DigitalItemPtr> expanded;
+      for (const NSROOT::DigitalItemPtr& item : items)
+      {
+        std::vector<NSROOT::DigitalItemPtr> tracks = ExpandForQueue(item, player);
+        expanded.insert(expanded.end(), tracks.begin(), tracks.end());
+      }
+      if (!expanded.empty() && player->AddMultipleURIsToQueue(expanded) > 0)
+        added = static_cast<unsigned>(expanded.size());
+    }
+    else
+    {
+      for (const NSROOT::DigitalItemPtr& item : items)
+      {
+        if (NSROOT::System::CanQueueItem(item) && player->AddURIToQueue(item, 0) > 0)
+          ++added;
+      }
     }
 
     if (added == 0 || !player->SeekTrack(1) || !player->Play())
@@ -3310,6 +3402,15 @@ void NosonBackend::AddLibraryItemToPlaylist(unsigned library_index, const std::s
     NSROOT::ContentDirectory libraryDirectory(system_->GetHost(), system_->GetPort());
     NSROOT::ContentBrowser browser(libraryDirectory, playlist_object_id, 1);
     bool queueable = NSROOT::System::CanQueueItem(item);
+    if (item && IsLocalObjectId(item->GetObjectID()))
+    {
+      // Single tracks only, see AddLibraryItemToFavorites().
+      std::vector<NSROOT::DigitalItemPtr> expanded =
+          item->IsContainer() ? std::vector<NSROOT::DigitalItemPtr>() : ExpandForQueue(item, player);
+      queueable = !expanded.empty();
+      if (queueable)
+        item = expanded.front();
+    }
     bool ok = queueable && browser.Browse(0, 1) &&
               player->AddURIToSavedQueue(playlist_object_id, item, browser.GetUpdateID()) > 0;
     if (!ok)
@@ -4109,6 +4210,7 @@ void NosonBackend::RefreshNowPlayingLocked()
   np.playing_from_queue = np.state != TransportState::Transitioning && prop.CurrentTrack > 0 &&
                            prop.AVTransportURI.compare(0, 15, "x-rincon-queue:") == 0;
   np.current_queue_index = prop.CurrentTrack > 0 ? prop.CurrentTrack - 1 : 0;
+  np.from_this_computer = IsThisComputerUri(prop.CurrentTrackURI) || IsThisComputerUri(prop.AVTransportURI);
 
   // Sonos duration format is "H:MM:SS"; zero (or unparseable) means a live
   // stream (radio, line-in, ...) rather than a queued track — mirrors
@@ -4649,6 +4751,412 @@ void NosonBackend::HandleError()
     message = pending_error_;
   }
   signal_error_.emit(message);
+}
+
+// --- This Computer ----------------------------------------------------------
+
+namespace
+{
+
+constexpr const char* kLocalArtistPrefix = "local:artist:";
+constexpr const char* kLocalAlbumPrefix = "local:album:";
+constexpr const char* kLocalDirPrefix = "local:dir:";
+constexpr const char* kLocalTrackPrefix = "local:track:";
+
+bool StartsWith(const std::string& s, const char* prefix)
+{
+  return s.compare(0, strlen(prefix), prefix) == 0;
+}
+
+std::string FormatHms(unsigned seconds)
+{
+  char buf[16];
+  snprintf(buf, sizeof(buf), "%u:%02u:%02u", seconds / 3600, (seconds / 60) % 60, seconds % 60);
+  return buf;
+}
+
+std::string JoinNonEmpty(const std::string& a, const std::string& b)
+{
+  if (a.empty())
+    return b;
+  if (b.empty())
+    return a;
+  return a + " — " + b;
+}
+
+// Placeholder kept in library_raw_ for a local entry: only its object id
+// matters. ExpandForQueue() turns it into playable stream items once a
+// player (and so the address the speaker can reach us at) is known.
+NSROOT::DigitalItemPtr MakeLocalPlaceholder(const std::string& object_id, bool container,
+                                            NSROOT::DigitalItem::SubType_t subtype)
+{
+  NSROOT::DigitalItemPtr item(new NSROOT::DigitalItem(
+      container ? NSROOT::DigitalItem::Type_container : NSROOT::DigitalItem::Type_item, subtype));
+  item->SetObjectID(object_id);
+  item->SetParentID(kLocalPrefix);
+  return item;
+}
+
+}  // namespace
+
+void NosonBackend::SetLocalMusicFolders(const std::vector<std::string>& folders)
+{
+  local_library_->SetFolders(folders);
+}
+
+std::vector<std::string> NosonBackend::GetLocalMusicFolders() const
+{
+  return local_library_->GetFolders();
+}
+
+LocalMusicStatus NosonBackend::GetLocalMusicStatus() const
+{
+  LocalScanStatus s = local_library_->GetScanStatus();
+  LocalMusicStatus out;
+  out.scanning = local_scan_running_.load();
+  out.done = s.done;
+  out.total = s.total;
+  out.track_count = s.track_count;
+  out.finished_at = s.finished_at;
+  return out;
+}
+
+std::vector<LibraryEntry> NosonBackend::GetLocalRootEntries() const
+{
+  if (local_library_->GetFolders().empty())
+    return {};
+  return {
+      {kLocalArtists, _("Artists"), "", true, "", false, "avatar-default-symbolic"},
+      {kLocalAlbums, _("Albums"), "", true, "", false, "media-optical-cd-symbolic"},
+      {kLocalTracks, _("Tracks"), "", true, "", false, "audio-x-generic-symbolic"},
+      {kLocalFolders, _("Folders"), "", true, "", false, "folder-symbolic"},
+  };
+}
+
+void NosonBackend::RescanLocalMusicAsync()
+{
+  if (local_scan_running_.load())
+  {
+    local_scan_again_ = true;
+    return;
+  }
+  if (local_scan_thread_.joinable())
+    local_scan_thread_.join();  // the previous scan has finished; reap it
+  local_scan_running_ = true;
+  local_scan_again_ = false;
+  local_music_dispatcher_.emit();
+  local_scan_thread_ = std::thread([this] { LocalScanThreadMain(); });
+}
+
+void NosonBackend::LocalScanThreadMain()
+{
+  do
+  {
+    local_scan_again_ = false;
+    local_library_->Scan([this](unsigned, unsigned) { local_music_dispatcher_.emit(); }, local_scan_cancel_);
+  } while (local_scan_again_.load() && !local_scan_cancel_.load());
+  local_scan_running_ = false;
+  if (!local_scan_cancel_.load())
+    local_music_dispatcher_.emit();
+}
+
+NSROOT::DigitalItemPtr NosonBackend::MakeLocalStreamItem(const LocalTrack& track,
+                                                         const NSROOT::PlayerPtr& player) const
+{
+  // Same shape as libnoson's own Player::MakeFileStreamItem() (which
+  // noson-app plays local files with), just with LocalMusicServer's token
+  // URL instead of FileStreamer's ?path= one.
+  const std::string& base = player->GetControllerUri();
+  const std::string path = LocalMusicServer::TrackPath(track.token, track.path);
+  NSROOT::DigitalItemPtr item(
+      new NSROOT::DigitalItem(NSROOT::DigitalItem::Type_item, NSROOT::DigitalItem::SubType_audioItem));
+  item->SetParentID("-1");
+  item->SetObjectID(std::string("00092020") + "gnomos:" + track.token);
+  item->SetProperty(DIDL_QNAME_DC "title", track.DisplayTitle());
+  item->SetProperty(DIDL_QNAME_DC "creator", track.artist);
+  item->SetProperty(DIDL_QNAME_UPNP "album", track.album);
+  if (track.HasArt())
+    item->SetProperty(DIDL_QNAME_UPNP "albumArtURI", base + LocalMusicServer::ArtPath(track.token));
+  NSROOT::ElementPtr res(new NSROOT::Element("res", base + path));
+  res->SetAttribut("protocolInfo", std::string("http-get:*:") + track.mime + ":*");
+  if (track.duration > 0)
+    res->SetAttribut("duration", FormatHms(track.duration));
+  item->SetProperty(res);
+  return item;
+}
+
+std::vector<NSROOT::DigitalItemPtr> NosonBackend::ExpandForQueue(const NSROOT::DigitalItemPtr& item,
+                                                                 const NSROOT::PlayerPtr& player) const
+{
+  if (!item)
+    return {};
+  const std::string& id = item->GetObjectID();
+  if (!IsLocalObjectId(id))
+    return {item};
+
+  std::vector<LocalTrack> tracks;
+  if (StartsWith(id, kLocalTrackPrefix))
+  {
+    LocalTrack t;
+    if (local_library_->FindTrack(id.substr(strlen(kLocalTrackPrefix)), t))
+      tracks.push_back(std::move(t));
+  }
+  else if (StartsWith(id, kLocalAlbumPrefix))
+  {
+    tracks = local_library_->AlbumTracks(id.substr(strlen(kLocalAlbumPrefix)));
+  }
+  else if (StartsWith(id, kLocalArtistPrefix))
+  {
+    for (const LocalAlbum& album : local_library_->AlbumsByArtist(id.substr(strlen(kLocalArtistPrefix))))
+    {
+      std::vector<LocalTrack> album_tracks = local_library_->AlbumTracks(album.id);
+      tracks.insert(tracks.end(), album_tracks.begin(), album_tracks.end());
+    }
+  }
+  else if (StartsWith(id, kLocalDirPrefix))
+  {
+    tracks = local_library_->TracksBelow(id.substr(strlen(kLocalDirPrefix)));
+  }
+  else if (id == kLocalTracks)
+  {
+    tracks = local_library_->AllTracks();
+  }
+
+  std::vector<NSROOT::DigitalItemPtr> out;
+  out.reserve(tracks.size());
+  for (const LocalTrack& t : tracks)
+    out.push_back(MakeLocalStreamItem(t, player));
+  return out;
+}
+
+bool NosonBackend::QueueLocalItems(const std::vector<NSROOT::DigitalItemPtr>& items, LocalPlayMode mode,
+                                   const NSROOT::PlayerPtr& player)
+{
+  if (items.empty())
+    return false;
+  switch (mode)
+  {
+  case LocalPlayMode::Now:
+  {
+    // Appended rather than inserted at the front like a single Sonos
+    // library track: AddMultipleURIsToQueue() sends 16 tracks per request,
+    // inserting one by one costs a round trip per track (seconds for a
+    // whole artist). The queue still ends up playing exactly these.
+    if (!player->PlayQueue(false))
+      return false;
+    unsigned first = player->AddMultipleURIsToQueue(items);
+    return first > 0 && player->SeekTrack(first) && player->Play();
+  }
+  case LocalPlayMode::Next:
+  {
+    unsigned pos = player->GetTransportProperty().CurrentTrack + 1;
+    unsigned added = 0;
+    for (const NSROOT::DigitalItemPtr& item : items)
+      if (player->AddURIToQueue(item, pos + added) > 0)
+        ++added;
+    return added > 0;
+  }
+  case LocalPlayMode::Queue:
+    return player->AddMultipleURIsToQueue(items) > 0;
+  }
+  return false;
+}
+
+void NosonBackend::BrowseLocalLocked(const std::string& object_id)
+{
+  auto player = SnapshotPlayer();
+  const std::string base = player ? player->GetControllerUri() : std::string();
+  auto art_for = [&base](const std::string& token) {
+    return base.empty() || token.empty() ? std::string() : base + LocalMusicServer::ArtPath(token);
+  };
+
+  std::vector<LibraryEntry> entries;
+  std::vector<NSROOT::DigitalItemPtr> raw;
+  auto add_track = [&](const LocalTrack& t, bool with_album) {
+    LibraryEntry e;
+    e.object_id = kLocalTrackPrefix + t.token;
+    e.title = t.DisplayTitle();
+    e.subtitle = with_album ? JoinNonEmpty(t.artist, t.album) : t.artist;
+    e.art_uri = t.HasArt() ? art_for(t.token) : std::string();
+    e.icon_name = "audio-x-generic-symbolic";
+    entries.push_back(std::move(e));
+    raw.push_back(MakeLocalPlaceholder(kLocalTrackPrefix + t.token, false, NSROOT::DigitalItem::SubType_audioItem));
+  };
+  auto add_album = [&](const LocalAlbum& a) {
+    LibraryEntry e;
+    e.object_id = kLocalAlbumPrefix + a.id;
+    e.title = a.title;
+    e.subtitle = a.artist;
+    e.is_container = true;
+    e.art_uri = art_for(a.art_token);
+    e.icon_name = "media-optical-cd-symbolic";
+    e.display_as_grid = true;
+    entries.push_back(std::move(e));
+    raw.push_back(MakeLocalPlaceholder(kLocalAlbumPrefix + a.id, true, NSROOT::DigitalItem::SubType_album));
+  };
+  auto add_artist = [&](const LocalArtist& a) {
+    LibraryEntry e;
+    e.object_id = kLocalArtistPrefix + a.id;
+    e.title = a.name;
+    e.is_container = true;
+    // Left empty on purpose: like the Sonos library's own artists, the
+    // tile then gets an artist photo (if enabled) or the person icon,
+    // rather than repeating one of the artist's album covers.
+    e.icon_name = "avatar-default-symbolic";
+    e.display_as_grid = true;
+    entries.push_back(std::move(e));
+    raw.push_back(MakeLocalPlaceholder(kLocalArtistPrefix + a.id, true, NSROOT::DigitalItem::SubType_person));
+  };
+  auto add_folder = [&](const std::string& path, const std::string& subtitle) {
+    LibraryEntry e;
+    e.object_id = kLocalDirPrefix + path;
+    e.title = Glib::path_get_basename(path);
+    e.subtitle = subtitle;
+    e.is_container = true;
+    e.icon_name = "folder-symbolic";
+    entries.push_back(std::move(e));
+    raw.push_back(MakeLocalPlaceholder(kLocalDirPrefix + path, true, NSROOT::DigitalItem::SubType_storageFolder));
+  };
+
+  if (object_id == kLocalArtists)
+  {
+    for (const LocalArtist& a : local_library_->Artists())
+      add_artist(a);
+  }
+  else if (object_id == kLocalAlbums)
+  {
+    for (const LocalAlbum& a : local_library_->Albums())
+      add_album(a);
+  }
+  else if (object_id == kLocalTracks)
+  {
+    for (const LocalTrack& t : local_library_->AllTracks())
+      add_track(t, true);
+  }
+  else if (object_id == kLocalFolders)
+  {
+    for (const std::string& folder : local_library_->GetFolders())
+      add_folder(folder, folder);
+  }
+  else if (StartsWith(object_id, kLocalArtistPrefix))
+  {
+    for (const LocalAlbum& a : local_library_->AlbumsByArtist(object_id.substr(strlen(kLocalArtistPrefix))))
+      add_album(a);
+  }
+  else if (StartsWith(object_id, kLocalAlbumPrefix))
+  {
+    for (const LocalTrack& t : local_library_->AlbumTracks(object_id.substr(strlen(kLocalAlbumPrefix))))
+      add_track(t, false);
+  }
+  else if (StartsWith(object_id, kLocalDirPrefix))
+  {
+    LocalFolderListing listing = local_library_->ListFolder(object_id.substr(strlen(kLocalDirPrefix)));
+    for (const std::string& sub : listing.subfolders)
+      add_folder(sub, "");
+    for (const LocalTrack& t : listing.tracks)
+      add_track(t, true);
+  }
+
+  {
+    std::lock_guard<std::mutex> lock(state_mutex_);
+    library_entries_ = std::move(entries);
+    library_raw_ = std::move(raw);
+  }
+  library_dispatcher_.emit();
+}
+
+void NosonBackend::SearchLocalMusicLocked(const std::string& term)
+{
+  gchar* folded = g_utf8_casefold(term.c_str(), -1);
+  const std::string needle = folded ? folded : term;
+  g_free(folded);
+  auto matches = [&needle](const std::string& text) {
+    gchar* f = g_utf8_casefold(text.c_str(), -1);
+    bool hit = f && strstr(f, needle.c_str()) != nullptr;
+    g_free(f);
+    return hit;
+  };
+
+  auto player = SnapshotPlayer();
+  const std::string base = player ? player->GetControllerUri() : std::string();
+  std::vector<LibraryEntry> entries;
+  std::vector<NSROOT::DigitalItemPtr> raw;
+
+  // Artists, then albums, then tracks — the order someone typing a name
+  // most likely wants.
+  for (const LocalArtist& a : local_library_->Artists())
+  {
+    if (!matches(a.name))
+      continue;
+    entries.push_back({kLocalArtistPrefix + a.id, a.name, "", true, "", false, "avatar-default-symbolic"});
+    raw.push_back(MakeLocalPlaceholder(kLocalArtistPrefix + a.id, true, NSROOT::DigitalItem::SubType_person));
+  }
+  for (const LocalAlbum& a : local_library_->Albums())
+  {
+    if (!matches(a.title) && !matches(a.artist))
+      continue;
+    std::string art = base.empty() || a.art_token.empty() ? std::string() : base + LocalMusicServer::ArtPath(a.art_token);
+    entries.push_back({kLocalAlbumPrefix + a.id, a.title, a.artist, true, art, false, "media-optical-cd-symbolic"});
+    raw.push_back(MakeLocalPlaceholder(kLocalAlbumPrefix + a.id, true, NSROOT::DigitalItem::SubType_album));
+  }
+  for (const LocalTrack& t : local_library_->AllTracks())
+  {
+    if (!matches(t.DisplayTitle()) && !matches(t.artist))
+      continue;
+    std::string art = base.empty() || !t.HasArt() ? std::string() : base + LocalMusicServer::ArtPath(t.token);
+    entries.push_back({kLocalTrackPrefix + t.token, t.DisplayTitle(), JoinNonEmpty(t.artist, t.album), false, art,
+                       false, "audio-x-generic-symbolic"});
+    raw.push_back(MakeLocalPlaceholder(kLocalTrackPrefix + t.token, false, NSROOT::DigitalItem::SubType_audioItem));
+  }
+
+  {
+    std::lock_guard<std::mutex> lock(state_mutex_);
+    library_entries_ = std::move(entries);
+    library_raw_ = std::move(raw);
+  }
+  library_dispatcher_.emit();
+}
+
+void NosonBackend::PlayLocalFilesAsync(std::vector<std::string> paths, LocalPlayMode mode)
+{
+  tasks_.Push([this, paths = std::move(paths), mode] {
+    auto player = SnapshotPlayer();
+    if (!player)
+      return;
+    std::vector<NSROOT::DigitalItemPtr> items;
+    unsigned skipped = 0;
+    for (const std::string& path : paths)
+    {
+      LocalTrack t;
+      if (local_library_->AddSingleFile(path, t))
+        items.push_back(MakeLocalStreamItem(t, player));
+      else
+        ++skipped;
+    }
+    if (items.empty())
+    {
+      std::lock_guard<std::mutex> lock(state_mutex_);
+      pending_error_ = _("None of these files can be played. Supported formats: FLAC, MP3, Ogg Vorbis, AAC/ALAC (M4A), WAV and AIFF.");
+      error_dispatcher_.emit();
+      return;
+    }
+    if (!QueueLocalItems(items, mode, player))
+    {
+      std::lock_guard<std::mutex> lock(state_mutex_);
+      pending_error_ = _("Couldn't play the files.");
+      error_dispatcher_.emit();
+      return;
+    }
+    if (skipped > 0)
+    {
+      std::lock_guard<std::mutex> lock(state_mutex_);
+      pending_error_ = Format(ngettext("%u file was skipped because its format isn't supported.",
+                                       "%u files were skipped because their format isn't supported.", skipped),
+                              skipped);
+      error_dispatcher_.emit();
+    }
+    RefreshQueueAsync();
+  });
 }
 
 }  // namespace gnomos

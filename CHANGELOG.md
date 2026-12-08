@@ -14,6 +14,10 @@ work, patch versions (0.x.y) are smaller additions and fixes on top of it.
 - An album whose album-artist tag is missing on some tracks was split in
   two (for example 12 tracks plus one). Such tracks now join the album of
   the same name in their folder.
+- A music folder that couldn't be read (network share offline, connection
+  dropped halfway) emptied the index on the next scan, and every queued
+  track from it stopped playing for good. Its tracks now stay until the
+  folder is back.
 
 ## [0.29.0] - 2026-11-30
 

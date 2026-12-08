@@ -400,16 +400,26 @@ bool LocalLibrary::Scan(const std::function<void(unsigned done, unsigned total)>
   };
   std::vector<Candidate> candidates;
   std::set<std::string> seen;
+  // Folders that couldn't be read to the end — a network share that is
+  // offline or dropped out halfway. Their tracks stay as they were instead
+  // of vanishing (with every token) until the share is back.
+  std::vector<std::string> incomplete;
   for (const std::string& folder : folders)
   {
     std::error_code ec;
     fs::recursive_directory_iterator it(folder, fs::directory_options::skip_permission_denied, ec);
     if (ec)
+    {
+      incomplete.push_back(folder);
       continue;
+    }
     for (; it != fs::recursive_directory_iterator(); it.increment(ec))
     {
       if (ec)
+      {
+        incomplete.push_back(folder);
         break;
+      }
       if (cancel)
       {
         finish_status(false);
@@ -489,6 +499,13 @@ bool LocalLibrary::Scan(const std::function<void(unsigned done, unsigned total)>
     }
   }
 
+  for (const std::string& folder : incomplete)
+  {
+    const std::string prefix = folder.back() == '/' ? folder : folder + "/";
+    for (const auto& [path, t] : previous)
+      if (path.compare(0, prefix.size(), prefix) == 0 && seen.insert(path).second)
+        tracks.push_back(t);
+  }
   {
     std::lock_guard<std::mutex> lock(mutex_);
     tracks_ = std::move(tracks);

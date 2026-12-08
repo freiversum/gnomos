@@ -10,6 +10,11 @@ work, patch versions (0.x.y) are smaller additions and fixes on top of it.
 
 ## [Unreleased]
 
+### Fixed
+- An album whose album-artist tag is missing on some tracks was split in
+  two (for example 12 tracks plus one). Such tracks now join the album of
+  the same name in their folder.
+
 ## [0.29.0] - 2026-11-30
 
 ### Added

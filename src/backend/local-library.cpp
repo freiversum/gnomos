@@ -521,20 +521,44 @@ void LocalLibrary::RebuildDerivedLocked()
     std::vector<size_t> tracks;
     std::set<std::string> artists;
   };
+  //
+  // Rippers and taggers often set the album-artist tag on most tracks of an
+  // album but not all (a bonus track, one re-tagged file). Such a track
+  // takes the album artist of the other tracks in its folder with the same
+  // album name, so the album isn't split into a big and a one-track part.
+  auto title_of = [](const LocalTrack& t, const std::string& dir) {
+    return t.album.empty() ? fs::path(dir).filename().string() : t.album;
+  };
+  std::map<std::string, std::string> folder_album_artist;  // dir + album -> album artist
+  for (const LocalTrack& t : tracks_)
+  {
+    if (t.album_artist.empty())
+      continue;
+    std::string dir = ParentDir(t.path);
+    folder_album_artist.emplace(dir + "\x1f" + Lower(title_of(t, dir)), t.album_artist);
+  }
+
   std::map<std::string, AlbumBuild> builds;
   for (size_t i = 0; i < tracks_.size(); ++i)
   {
     const LocalTrack& t = tracks_[i];
     std::string dir = ParentDir(t.path);
-    std::string album_title = t.album.empty() ? fs::path(dir).filename().string() : t.album;
-    std::string key = !t.album_artist.empty() ? "aa\x1f" + Lower(t.album_artist) + "\x1f" + Lower(album_title)
-                                               : "dir\x1f" + dir + "\x1f" + Lower(album_title);
+    std::string album_title = title_of(t, dir);
+    std::string album_artist = t.album_artist;
+    if (album_artist.empty())
+    {
+      auto inherited = folder_album_artist.find(dir + "\x1f" + Lower(album_title));
+      if (inherited != folder_album_artist.end())
+        album_artist = inherited->second;
+    }
+    std::string key = !album_artist.empty() ? "aa\x1f" + Lower(album_artist) + "\x1f" + Lower(album_title)
+                                             : "dir\x1f" + dir + "\x1f" + Lower(album_title);
     AlbumBuild& b = builds[key];
     if (b.tracks.empty())
     {
       b.album.id = HashId(key);
       b.album.title = album_title;
-      b.album.artist = t.album_artist;
+      b.album.artist = album_artist;
     }
     b.tracks.push_back(i);
     if (!t.artist.empty())

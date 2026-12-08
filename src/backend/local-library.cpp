@@ -457,6 +457,9 @@ bool LocalLibrary::Scan(const std::function<void(unsigned done, unsigned total)>
   std::vector<LocalTrack> tracks;
   tracks.reserve(candidates.size());
   unsigned done = 0;
+  // Anything a browse would show differently: a file read anew, a cover
+  // file that came or went, a track that disappeared (checked below).
+  bool changed = false;
   for (const Candidate& c : candidates)
   {
     if (cancel)
@@ -470,7 +473,11 @@ bool LocalLibrary::Scan(const std::function<void(unsigned done, unsigned total)>
       LocalTrack t = old->second;
       // Cover files come and go independently of the music file itself.
       if (!t.has_embedded_art)
+      {
         t.folder_art = FindFolderArt(ParentDir(t.path), art_cache);
+        if (t.folder_art != old->second.folder_art)
+          changed = true;
+      }
       tracks.push_back(std::move(t));
     }
     else
@@ -479,8 +486,12 @@ bool LocalLibrary::Scan(const std::function<void(unsigned done, unsigned total)>
       t.path = c.path;
       t.mtime = c.mtime;
       t.size = c.size;
+      // A file that isn't playable (Opus in .ogg, broken) is tried again on
+      // every scan but changes nothing; one that was in the index and no
+      // longer reads shows up in the track count below.
       if (ReadTags(c.path, t))
       {
+        changed = true;
         t.token = old != previous.end() ? old->second.token : NewToken();
         if (!t.has_embedded_art)
           t.folder_art = FindFolderArt(ParentDir(t.path), art_cache);
@@ -506,15 +517,26 @@ bool LocalLibrary::Scan(const std::function<void(unsigned done, unsigned total)>
       if (path.compare(0, prefix.size(), prefix) == 0 && seen.insert(path).second)
         tracks.push_back(t);
   }
+  // Every kept track maps to a distinct old one, so with nothing read anew
+  // the same count means the same set of tracks.
+  if (tracks.size() != previous.size())
+    changed = true;
+
   {
     std::lock_guard<std::mutex> lock(mutex_);
-    tracks_ = std::move(tracks);
     status_.running = false;
     status_.done = total;
     status_.finished_at = static_cast<int64_t>(time(nullptr));
-    status_.track_count = static_cast<unsigned>(tracks_.size());
-    RebuildDerivedLocked();
-    SaveLocked();
+    if (changed)
+    {
+      // Unchanged, the index on disk is still right — a background rescan
+      // every few minutes shouldn't rewrite megabytes for nothing.
+      tracks_ = std::move(tracks);
+      status_.track_count = static_cast<unsigned>(tracks_.size());
+      ++status_.generation;
+      RebuildDerivedLocked();
+      SaveLocked();
+    }
   }
   if (progress)
     progress(total, total);

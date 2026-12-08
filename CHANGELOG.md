@@ -10,6 +10,15 @@ work, patch versions (0.x.y) are smaller additions and fixes on top of it.
 
 ## [Unreleased]
 
+### Added
+- *This Computer* picks up added and deleted albums while Gnomos runs: it
+  rescans every ten minutes, when the window comes back to the front and
+  when one of its lists is opened (at most once a minute). Network shares
+  don't report changes made from other machines, so Gnomos asks instead of
+  watching; for an unchanged collection of 15,000 tracks on an SMB share
+  that takes about four seconds. These background rescans show no banner,
+  and the start-up rescan shows none either once an index exists.
+
 ### Fixed
 - An album whose album-artist tag is missing on some tracks was split in
   two (for example 12 tracks plus one). Such tracks now join the album of
@@ -18,6 +27,8 @@ work, patch versions (0.x.y) are smaller additions and fixes on top of it.
   dropped halfway) emptied the index on the next scan, and every queued
   track from it stopped playing for good. Its tracks now stay until the
   folder is back.
+- A rescan that found nothing new rewrote the index and reloaded the view
+  on screen, losing the scroll position. Now it changes neither.
 
 ## [0.29.0] - 2026-11-30
 

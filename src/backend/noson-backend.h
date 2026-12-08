@@ -356,7 +356,11 @@ public:
   // Background scan on a thread of its own (not tasks_, a first scan of a
   // large collection takes minutes and must not hold up the speakers).
   // A call while a scan runs queues exactly one more.
-  void RescanLocalMusicAsync();
+  // quiet: a background rescan, run without the progress banner. An
+  // explicit (non-quiet) request while a quiet one runs makes it visible.
+  void RescanLocalMusicAsync(bool quiet = false);
+  // Quiet rescan, unless one ran in the last max_age_seconds or is running.
+  void MaybeRescanLocalMusic(int64_t max_age_seconds);
   LocalMusicStatus GetLocalMusicStatus() const;
   // Sidebar/root entries for "This Computer" — empty without folders.
   std::vector<LibraryEntry> GetLocalRootEntries() const;
@@ -966,6 +970,7 @@ private:
   std::thread local_scan_thread_;
   std::atomic<bool> local_scan_running_{false};
   std::atomic<bool> local_scan_again_{false};
+  std::atomic<bool> local_scan_quiet_{false};
   std::atomic<bool> local_scan_cancel_{false};
 
   std::unique_ptr<NSROOT::System> system_;

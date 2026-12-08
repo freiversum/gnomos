@@ -88,9 +88,29 @@ void GnomosWindow::LoadLocalMusicFolders()
 
   local_music_folders_ = folders;
   backend_->SetLocalMusicFolders(folders);
+  // With an index from the last run the library is usable right away; the
+  // start-up rescan then only catches up on changes and needs no banner.
+  local_music_generation_shown_ = backend_->GetLocalMusicStatus().generation;
   if (!folders.empty())
-    backend_->RescanLocalMusicAsync();
+    backend_->RescanLocalMusicAsync(backend_->GetLocalMusicStatus().track_count > 0);
   RebuildLibraryNavEntries();
+
+  // Picking up added and deleted albums while Gnomos runs. inotify would
+  // only see changes made on this computer, not on a network share (the
+  // usual home of a big collection), and a rescan of an unchanged
+  // collection only stats files: a few seconds for 15,000 tracks over SMB.
+  // So: every ten minutes, when the window comes back to the front, and
+  // when a "This Computer" list is opened (NosonBackend::BrowseLibraryAsync()).
+  local_rescan_timer_connection_ = Glib::signal_timeout().connect_seconds(
+      [this] {
+        backend_->MaybeRescanLocalMusic(9 * 60);
+        return true;
+      },
+      10 * 60);
+  property_is_active().signal_changed().connect([this] {
+    if (is_active())
+      backend_->MaybeRescanLocalMusic(60);
+  });
 }
 
 void GnomosWindow::SetLocalMusicFolders(std::vector<std::string> folders)
@@ -136,7 +156,7 @@ void GnomosWindow::UpdateLocalMusicBanner()
 {
   LocalMusicStatus status = backend_->GetLocalMusicStatus();
   std::string text;
-  if (status.scanning && IsBrowsingLocalMusic())
+  if (status.scanning && !status.quiet && IsBrowsingLocalMusic())
   {
     text = status.total > 0
                ? Format(_("Reading your music folders… %u of %u files"), status.done, status.total)
@@ -150,12 +170,18 @@ void GnomosWindow::OnLocalMusicChanged()
   LocalMusicStatus status = backend_->GetLocalMusicStatus();
   UpdateLocalMusicBanner();
 
-  // A finished scan changes what a "This Computer" level shows; reload the
-  // one on screen (quietly, without the loading placeholder — the old
-  // content is still right apart from the additions).
-  if (local_scan_was_running_ && !status.scanning && IsBrowsingLocalMusic() &&
+  // A finished scan that changed something changes what a "This Computer"
+  // level shows; reload the one on screen (quietly, without the loading
+  // placeholder — the old content is still right apart from the changes).
+  // A background rescan that found nothing leaves the view alone, scroll
+  // position included.
+  if (local_scan_was_running_ && !status.scanning && status.generation != local_music_generation_shown_ &&
+      IsBrowsingLocalMusic() &&
       adw_view_stack_get_visible_child_name(ADW_VIEW_STACK(view_stack_)) == std::string("library"))
+  {
+    local_music_generation_shown_ = status.generation;
     backend_->BrowseLibraryAsync(library_stack_.back().first);
+  }
   local_scan_was_running_ = status.scanning;
 }
 

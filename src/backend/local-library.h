@@ -87,6 +87,10 @@ struct LocalScanStatus
   unsigned total = 0;
   unsigned track_count = 0;  // tracks in the index once the scan finished
   int64_t finished_at = 0;   // unix time of the last finished scan, 0 = never
+  // Goes up whenever a scan changed what browsing shows (tracks, tags,
+  // covers). Scans that found nothing new leave it alone, so a view only
+  // needs reloading when it moved.
+  uint64_t generation = 0;
 };
 
 class LocalLibrary

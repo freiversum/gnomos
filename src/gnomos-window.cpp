@@ -1105,6 +1105,7 @@ GnomosWindow::GnomosWindow(Gtk::Application& app)
 GnomosWindow::~GnomosWindow()
 {
   local_settings_status_connection_.disconnect();
+  local_rescan_timer_connection_.disconnect();
   g_object_unref(library_nav_section_);
   g_object_unref(services_nav_section_);
   g_object_unref(local_nav_section_);

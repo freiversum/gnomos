@@ -498,6 +498,9 @@ private:
   AdwSidebarSection* local_nav_section_ = nullptr;
   std::vector<std::string> local_music_folders_;
   bool local_scan_was_running_ = false;
+  // LocalMusicStatus::generation the library view last showed.
+  uint64_t local_music_generation_shown_ = 0;
+  sigc::connection local_rescan_timer_connection_;
   // Set once the user agreed to stop local playback by closing.
   bool local_close_confirmed_ = false;
   // "Keep Running" in that dialog: background this one time, whatever

@@ -301,6 +301,10 @@ struct LocalMusicStatus
   unsigned total = 0;
   unsigned track_count = 0;
   int64_t finished_at = 0;  // unix time of the last finished scan, 0 = never
+  // A background rescan (timer, returning to the window) — shown nowhere
+  // unless it finds something; see RescanLocalMusicAsync().
+  bool quiet = false;
+  uint64_t generation = 0;  // LocalScanStatus::generation
 };
 
 // A service from System::GetAvailableServices() that could be linked (i.e.

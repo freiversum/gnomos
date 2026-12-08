@@ -2280,6 +2280,13 @@ void NosonBackend::SplitGenreEntries(std::vector<LibraryEntry>& entries, std::ve
 
 void NosonBackend::BrowseLibraryAsync(const std::string& object_id)
 {
+  // Opening one of the "This Computer" lists is when an album copied in a
+  // moment ago is expected to be there. Network shares don't report
+  // changes made from other machines, so this asks instead of watching.
+  if (object_id == kLocalArtists || object_id == kLocalAlbums || object_id == kLocalTracks ||
+      object_id == kLocalFolders)
+    MaybeRescanLocalMusic(60);
+
   if (object_id.empty())
   {
     tasks_.Push([this] {
@@ -4818,6 +4825,8 @@ LocalMusicStatus NosonBackend::GetLocalMusicStatus() const
   out.total = s.total;
   out.track_count = s.track_count;
   out.finished_at = s.finished_at;
+  out.quiet = local_scan_quiet_.load();
+  out.generation = s.generation;
   return out;
 }
 
@@ -4833,19 +4842,37 @@ std::vector<LibraryEntry> NosonBackend::GetLocalRootEntries() const
   };
 }
 
-void NosonBackend::RescanLocalMusicAsync()
+void NosonBackend::RescanLocalMusicAsync(bool quiet)
 {
   if (local_scan_running_.load())
   {
-    local_scan_again_ = true;
+    if (!quiet)
+    {
+      // Someone asked explicitly (folder added, Rescan Now): run again
+      // once this one is done, and let that show.
+      local_scan_again_ = true;
+      if (local_scan_quiet_.exchange(false))
+        local_music_dispatcher_.emit();
+    }
     return;
   }
+  local_scan_quiet_ = quiet;
   if (local_scan_thread_.joinable())
     local_scan_thread_.join();  // the previous scan has finished; reap it
   local_scan_running_ = true;
   local_scan_again_ = false;
   local_music_dispatcher_.emit();
   local_scan_thread_ = std::thread([this] { LocalScanThreadMain(); });
+}
+
+void NosonBackend::MaybeRescanLocalMusic(int64_t max_age_seconds)
+{
+  if (local_scan_running_.load() || local_library_->GetFolders().empty())
+    return;
+  const int64_t finished_at = local_library_->GetScanStatus().finished_at;
+  if (finished_at != 0 && static_cast<int64_t>(time(nullptr)) - finished_at < max_age_seconds)
+    return;
+  RescanLocalMusicAsync(true);
 }
 
 void NosonBackend::LocalScanThreadMain()
